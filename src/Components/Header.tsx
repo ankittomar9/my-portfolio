@@ -1,20 +1,20 @@
 
 const Header=()=>{
     return(
-      <nav className="flex justify-between p-6 bg-[#0A192F] text-[#64FFDA]">
-        <h1 className="">My Portfolio Header</h1>
-        <div>
+      <nav className="flex bg-bgColor h-[15vh] px-10 justify-between items-center ">
+        <h1 className="text-primaryColor">My Portfolio Header</h1>
+        <div className="flex gap-4">
 
-          <a className="text-[#8892B0]"  href="#about" >About</a>
-          <a  href="#work" >Work</a>
-          <a  href="#experience" >Experience</a>
-          <a  href="#skills" >Skills</a>
-           <a  href="#contact" >Contact</a>
+          <a className=" text-textColor hover:text-primaryColor" href="#about" >About</a>
+          <a className=" text-textColor hover:text-primaryColor" href="#work" >Work</a>
+          <a className=" text-textColor hover:text-primaryColor" href="#experience" >Experience</a>
+          <a className=" text-textColor hover:text-primaryColor" href="#skills" >Skills</a>
+           <a className=" text-textColor hover:text-primaryColor" href="#contact" >Contact</a>
         
         </div>
 
       </nav>
-    )
+    );
 }
 
 export default Header;
