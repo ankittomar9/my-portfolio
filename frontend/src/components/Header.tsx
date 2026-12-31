@@ -25,6 +25,7 @@ const NAV_LINKS = [
   { id: 'skills', label: 'SKILLS' },
   { id: 'achievements', label: 'TROPHIES' },
   { id: 'experience', label: 'LOG' },
+  { id: 'devops', label: 'DEVOPS' },
   { id: 'contact', label: 'CONTACT' },
 ];
 

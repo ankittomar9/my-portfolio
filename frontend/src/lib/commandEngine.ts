@@ -177,7 +177,7 @@ export const COMMAND_LIST: { cmd: string; desc: string }[] = [
   { cmd: 'layout arcade|bento|editorial', desc: 'Override layout variant independently' },
   { cmd: 'scanlines on|off', desc: 'Toggle CRT scanline overlay' },
   { cmd: 'sfx on|off', desc: 'Toggle 8-bit Web Audio sound effects' },
-  { cmd: 'goto <section>', desc: 'Jump to: home, boss, quests, skills, achievements, experience, contact' },
+  { cmd: 'goto <section>', desc: 'Jump to: home, boss, quests, skills, achievements, experience, devops, contact' },
   { cmd: 'set meta.<field> "<value>"', desc: 'Live-edit meta fields (title, tagline, availability, location, ...)' },
   { cmd: 'set social.<field> "<url>"', desc: 'Update github, linkedin, or email URL (scheme validated)' },
   { cmd: 'add achievement "<title>" "<issuer>" "<date>"', desc: 'Unlock a new trophy in the Trophy Cabinet' },
@@ -322,7 +322,7 @@ export function executeCommand(
     }
 
     case 'goto': {
-      const allowed = ['home', 'boss', 'quests', 'skills', 'achievements', 'experience', 'contact'];
+      const allowed = ['home', 'boss', 'quests', 'skills', 'achievements', 'experience', 'devops', 'contact'];
       const section = (tokens[1] ?? '').toLowerCase();
       if (!allowed.includes(section)) {
         return { ok: false, sfx: 'error', lines: [`UNKNOWN SECTION "${section}". Valid: ${allowed.join(', ')}`] };

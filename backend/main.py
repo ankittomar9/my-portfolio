@@ -14,10 +14,12 @@ Security & Honesty Guardrails (G2 / G4 / G5):
 
 from __future__ import annotations
 
+import hashlib
 import hmac
 import json
 import os
 import re
+from collections import Counter, deque
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -38,6 +40,13 @@ EDITABLE_ROOTS = {"meta", "social"}
 URL_FIELDS = {"social.github", "social.linkedin", "social.email"}
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 FIELD_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9]*$")
+BOT_UA_RE = re.compile(
+    r"(bot|crawler|spider|slurp|mediapartners|facebookexternalhit|linkedinbot|"
+    r"whatsapp|telegrambot|discordbot|curl|wget|python-requests|httpx|axios|"
+    r"go-http-client|headlesschrome|phantomjs|puppeteer|playwright|lighthouse)",
+    re.IGNORECASE,
+)
+MAX_HIT_EVENTS = 1000
 
 
 class CommandRequest(BaseModel):
@@ -50,6 +59,61 @@ class ContactRequest(BaseModel):
     name: str = Field(..., min_length=2, max_length=100)
     email: str = Field(..., min_length=5, max_length=150)
     message: str = Field(..., min_length=5, max_length=2000)
+
+
+class HitRequest(BaseModel):
+    path: str = Field(..., min_length=1, max_length=120)
+    referrer: str = Field(default="", max_length=300)
+
+
+def _classify_bot(user_agent: str) -> bool:
+    ua = (user_agent or "").strip()
+    if not ua or len(ua) < 12:
+        return True
+    return bool(BOT_UA_RE.search(ua))
+
+
+def _hash_daily_visitor(ip: str, user_agent: str, utc_date: str) -> str:
+    salt = os.getenv("METRICS_SALT", os.getenv("PORTFOLIO_ADMIN_TOKEN", "local-ephemeral-salt"))
+    digest = hashlib.sha256(f"{salt}|{utc_date}|{ip}|{user_agent}".encode("utf-8")).hexdigest()
+    return digest[:16]
+
+
+def _extract_referrer_host(raw_referrer: str) -> str:
+    trimmed = (raw_referrer or "").strip()
+    if not trimmed:
+        return "direct"
+    try:
+        parsed = urlparse(trimmed)
+        return parsed.netloc.lower() or "direct"
+    except ValueError:
+        return "direct"
+
+
+async def _upstash_incr(commands: list[list[str]]) -> bool:
+    url = os.getenv("UPSTASH_REDIS_REST_URL", "").strip().rstrip("/")
+    token = os.getenv("UPSTASH_REDIS_REST_TOKEN", "").strip()
+    if not url or not token:
+        return False
+    try:
+        async with httpx.AsyncClient(timeout=3.0) as client:
+            resp = await client.post(
+                f"{url}/pipeline",
+                headers={"Authorization": f"Bearer {token}"},
+                json=commands,
+            )
+        return 200 <= resp.status_code < 300
+    except httpx.HTTPError:
+        return False
+
+
+def _verify_admin_token(x_admin_token: str | None) -> None:
+    expected = os.getenv("PORTFOLIO_ADMIN_TOKEN", "")
+    if not expected or not x_admin_token or not hmac.compare_digest(x_admin_token, expected):
+        raise HTTPException(
+            status_code=403,
+            detail="Admin token missing, invalid, or PORTFOLIO_ADMIN_TOKEN not configured (fail-closed).",
+        )
 
 
 def _allowed_origins() -> list[str]:
@@ -98,6 +162,25 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type", "X-Admin-Token"],
     )
 
+    hit_events: deque[dict[str, Any]] = deque(maxlen=MAX_HIT_EVENTS)
+
+    def _record_event(kind: str, path: str, referrer: str, request: Request) -> dict[str, Any]:
+        now = datetime.now(timezone.utc)
+        utc_date = now.strftime("%Y-%m-%d")
+        ua = request.headers.get("user-agent", "")
+        ip = request.client.host if request.client else "unknown"
+        event = {
+            "kind": kind,
+            "path": path[:120],
+            "referrer": _extract_referrer_host(referrer),
+            "isBot": _classify_bot(ua),
+            "visitorHash": _hash_daily_visitor(ip, ua, utc_date),
+            "date": utc_date,
+            "ts": now.isoformat(),
+        }
+        hit_events.append(event)
+        return event
+
     @app.get("/api/v1/health")
     def health() -> dict[str, Any]:
         return {
@@ -106,7 +189,52 @@ def create_app() -> FastAPI:
             "mode": "FASTAPI_LIVE",
             "adminConfigured": bool(os.getenv("PORTFOLIO_ADMIN_TOKEN")),
             "webhookConfigured": bool(os.getenv("CONTACT_WEBHOOK_URL")),
+            "upstashConfigured": bool(
+                os.getenv("UPSTASH_REDIS_REST_URL") and os.getenv("UPSTASH_REDIS_REST_TOKEN")
+            ),
             "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+
+    @app.post("/api/v1/hit", status_code=202)
+    async def record_hit(payload: HitRequest, request: Request) -> dict[str, str]:
+        # Silent owner-only ingestion — never echoes visitor hash or counters publicly.
+        event = _record_event("pageview", payload.path, payload.referrer, request)
+        bucket = "bots" if event["isBot"] else "humans"
+        await _upstash_incr(
+            [
+                ["INCR", "portfolio:hits:total"],
+                ["INCR", f"portfolio:hits:{bucket}"],
+                ["INCR", f"portfolio:path:{event['path']}"],
+                ["INCR", f"portfolio:ref:{event['referrer']}"],
+                ["SADD", f"portfolio:uniques:{event['date']}", event["visitorHash"]],
+            ]
+        )
+        return {"status": "recorded"}
+
+    @app.get("/api/v1/admin/metrics")
+    def get_admin_metrics(
+        x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
+    ) -> dict[str, Any]:
+        _verify_admin_token(x_admin_token)
+        events = list(hit_events)
+        human_events = [e for e in events if not e["isBot"]]
+        bot_events = [e for e in events if e["isBot"]]
+        redirects = [e for e in events if e["kind"] == "redirect"]
+        return {
+            "storageMode": (
+                "UPSTASH_REDIS"
+                if (os.getenv("UPSTASH_REDIS_REST_URL") and os.getenv("UPSTASH_REDIS_REST_TOKEN"))
+                else "IN_MEMORY_EPHEMERAL"
+            ),
+            "windowCapacity": MAX_HIT_EVENTS,
+            "totalHits": len(events),
+            "humanHits": len(human_events),
+            "botHits": len(bot_events),
+            "uniqueDailyVisitors": len({(e["date"], e["visitorHash"]) for e in human_events}),
+            "topPaths": dict(Counter(e["path"] for e in human_events).most_common(10)),
+            "topReferrers": dict(Counter(e["referrer"] for e in human_events).most_common(10)),
+            "redirectClicks": dict(Counter(e["path"] for e in redirects).most_common(10)),
+            "privacyNote": "Only SHA-256 daily salted visitor hashes are retained; raw IPs are never stored.",
         }
 
     @app.get("/api/v1/portfolio")
@@ -118,12 +246,7 @@ def create_app() -> FastAPI:
         payload: CommandRequest,
         x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
     ) -> dict[str, Any]:
-        expected = os.getenv("PORTFOLIO_ADMIN_TOKEN", "")
-        if not expected or not x_admin_token or not hmac.compare_digest(x_admin_token, expected):
-            raise HTTPException(
-                status_code=403,
-                detail="Admin token missing, invalid, or PORTFOLIO_ADMIN_TOKEN not configured (fail-closed).",
-            )
+        _verify_admin_token(x_admin_token)
 
         segments = [s.strip() for s in payload.path.split(".")]
         if len(segments) != 2 or any(not s for s in segments):
@@ -221,7 +344,7 @@ def create_app() -> FastAPI:
         )
 
     @app.get("/go/{target}")
-    def redirect_target(target: str) -> RedirectResponse:
+    def redirect_target(target: str, request: Request) -> RedirectResponse:
         data = _load_portfolio()
         social = data.get("social", {})
         targets = {
@@ -233,9 +356,11 @@ def create_app() -> FastAPI:
                 "",
             ),
         }
-        url = targets.get(target.lower(), "")
+        key = target.lower()
+        url = targets.get(key, "")
         if not url or not _is_safe_url(url, allow_mailto=True):
             raise HTTPException(status_code=404, detail=f"Unknown or unconfigured redirect target: {target}")
+        _record_event("redirect", f"/go/{key}", request.headers.get("referer", ""), request)
         return RedirectResponse(url=url, status_code=307)
 
     return app

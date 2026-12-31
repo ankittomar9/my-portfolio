@@ -85,6 +85,31 @@ describe('commandEngine (Editable Shell & Honest-Judge Safety)', () => {
     expect(quest.ok).toBe(true);
     expect(quest.nextData?.sideQuests[0].badge).toBe('LEARNING QUEST');
 
+    const navigate = vi.fn();
+    const goDevops = executeCommand('goto devops', sampleData, {
+      setDesign,
+      setLayout: vi.fn(),
+      setScanlines: vi.fn(),
+      setSfxEnabled: vi.fn(),
+      navigate,
+      updatePortfolio,
+      resetPortfolio: vi.fn(),
+      exportJson: vi.fn(),
+      openImport: vi.fn(),
+      clearTerminal: vi.fn(),
+      unlockKonami: () => true,
+      getStateSummary: () => ({
+        design: 'arcade',
+        layout: 'arcade',
+        scanlines: true,
+        sfxEnabled: false,
+        backendMode: 'LOCAL_STATIC',
+        overrideCount: 0,
+      }),
+    });
+    expect(goDevops.ok).toBe(true);
+    expect(navigate).toHaveBeenCalledWith('devops');
+
     const unknown = executeCommand('rm -rf /', sampleData);
     expect(unknown.ok).toBe(false);
   });
