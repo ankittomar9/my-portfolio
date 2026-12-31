@@ -1,0 +1,157 @@
+name: CI/CD — Test, Security Gates & Zero-Cost Deploy
+
+on:
+  push:
+    branches:
+      - master
+      - "feat/**"
+      - "fix/**"
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-ci:
+    name: Frontend Build & Vitest (G3)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Vitest suite
+        run: npm test -- --run
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Hardcoded hex-color purge gate
+        run: |
+          if grep -rnE '#[0-9a-fA-F]{3,8}\b' src \
+            --include='*.ts' --include='*.tsx' \
+            --exclude='DesignContext.tsx' \
+            --exclude-dir='__tests__'; then
+            echo "::error::Hardcoded hex literal detected outside index.css and DesignContext.tsx"
+            exit 1
+          fi
+          echo "HEX_GATE: 0 matches (PASS)"
+
+  backend-ci:
+    name: Backend FastAPI & pytest (G4)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt pytest
+
+      - name: Run honest-judge pytest suite
+        run: python -m pytest backend/tests -v
+
+  governance-scan:
+    name: Secret & Privacy Scan (G5)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify no secrets or personal phone numbers in tracked files
+        run: |
+          if git grep -nE '(\+91[[:space:]-]?[0-9]{10}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,})' -- data/ frontend/src/ backend/ collab/ docs/ infra/; then
+            echo "::error::Potential secret or phone number detected in repository!"
+            exit 1
+          fi
+          echo "SECRET_SCAN: 0 matches (PASS)"
+
+      - name: Confirm .env is not tracked
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "::error::.env file MUST NOT be committed!"
+            exit 1
+          fi
+          echo "ENV_GATE: clean (PASS)"
+
+  terraform-validate:
+    name: Terraform Validate (IaC)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform format check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform init (backend=false)
+        run: terraform init -backend=false
+
+      - name: Terraform validate
+        run: terraform validate
+
+  deploy-vercel:
+    name: Deploy to Vercel Production ($0 Hobby)
+    runs-on: ubuntu-latest
+    needs: [frontend-ci, backend-ci, governance-scan, terraform-validate]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Vercel deployment secrets
+        id: check_secrets
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Vercel secrets not yet set in GitHub Actions; skipping CLI deploy (Vercel Git Integration can still deploy directly)."
+          fi
+
+      - name: Deploy production build via Vercel CLI
+        if: steps.check_secrets.outputs.configured == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"

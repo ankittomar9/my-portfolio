@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-design="arcade" data-layout="arcade" data-scanlines="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07080d" />
+    <meta
+      name="description"
+      content="Ankit Singh Tomar — Retro Gaming Developer Portfolio featuring AI Interview OS, GateLMS, 3 live switchable themes, and an interactive command console."
+    />
+    <title>ANKIT.DEV // Retro Gaming Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var validDesigns = ['arcade', 'cyber', 'handheld'];
+        var validLayouts = ['arcade', 'bento', 'editorial'];
+        var defaultLayoutMap = {
+          arcade: 'arcade',
+          cyber: 'bento',
+          handheld: 'editorial',
+        };
+        try {
+          var d = localStorage.getItem('portfolio_design');
+          var design = validDesigns.indexOf(d) !== -1 ? d : 'arcade';
+          var l = localStorage.getItem('portfolio_layout');
+          var layout = validLayouts.indexOf(l) !== -1 ? l : defaultLayoutMap[design];
+          var s = localStorage.getItem('portfolio_scanlines');
+          var scanlines = s === 'off' ? 'off' : 'on';
+          document.documentElement.setAttribute('data-design', design);
+          document.documentElement.setAttribute('data-layout', layout);
+          document.documentElement.setAttribute('data-scanlines', scanlines);
+          var metaColors = {
+            arcade: '#07080d',
+            cyber: '#090e1f',
+            handheld: '#e8ebd5',
+          };
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', metaColors[design]);
+        } catch (e) {
+          document.documentElement.setAttribute('data-design', 'arcade');
+          document.documentElement.setAttribute('data-layout', 'arcade');
+          document.documentElement.setAttribute('data-scanlines', 'on');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
