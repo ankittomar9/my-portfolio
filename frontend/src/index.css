@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme inline {
   --color-ds-bg: var(--ds-bg);
@@ -16,6 +16,7 @@
   --color-ds-danger: var(--ds-danger);
   --color-ds-ok: var(--ds-ok);
   --color-ds-chip: var(--ds-chip);
+  --color-ds-scrim: var(--ds-scrim);
   --font-pixel: var(--ds-font-pixel);
   --font-mono-ds: var(--ds-font-mono);
   --font-sans-ds: var(--ds-font-sans);
@@ -44,6 +45,7 @@
   --ds-danger: #ff4d6d;
   --ds-ok: #39ff14;
   --ds-chip: #161f2c;
+  --ds-scrim: rgba(4, 6, 10, 0.78);
   --ds-font-pixel: 'Press Start 2P', 'JetBrains Mono', ui-monospace, monospace;
   --ds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --ds-font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -57,7 +59,7 @@
 }
 
 /* =====================================================================
-   THEME 2: 16-BIT MIDNIGHT (Cyber Cyan — indigo, cyan, violet, rose)
+   THEME 2: 16-BIT MIDNIGHT (Cyber Cyan — indigo, cyan, WCAG AA violet)
    ===================================================================== */
 [data-design='cyber'] {
   --ds-bg: #090e1f;
@@ -70,11 +72,12 @@
   --ds-text-muted: #93accf;
   --ds-accent: #00e5ff;
   --ds-accent-ink: #061224;
-  --ds-accent-2: #a855f7;
+  --ds-accent-2: #b873f9;
   --ds-accent-3: #ff3b8d;
   --ds-danger: #ff4d7d;
   --ds-ok: #22d3ee;
   --ds-chip: #162447;
+  --ds-scrim: rgba(4, 7, 18, 0.78);
   --ds-font-pixel: 'Press Start 2P', 'JetBrains Mono', ui-monospace, monospace;
   --ds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --ds-font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -88,7 +91,7 @@
 }
 
 /* =====================================================================
-   THEME 3: RETRO HANDHELD (Light Olive/Cream — Game Boy dot-matrix)
+   THEME 3: RETRO HANDHELD (Light Olive/Cream — WCAG AA dot-matrix)
    ===================================================================== */
 [data-design='handheld'] {
   --ds-bg: #e8ebd5;
@@ -101,11 +104,12 @@
   --ds-text-muted: #455939;
   --ds-accent: #314f23;
   --ds-accent-ink: #f2f4e4;
-  --ds-accent-2: #b9382c;
+  --ds-accent-2: #a52f22;
   --ds-accent-3: #6c4a82;
   --ds-danger: #a8241b;
   --ds-ok: #265928;
   --ds-chip: #d4dcb2;
+  --ds-scrim: rgba(27, 42, 25, 0.55);
   --ds-font-pixel: 'Press Start 2P', 'JetBrains Mono', ui-monospace, monospace;
   --ds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --ds-font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -137,7 +141,25 @@
     background-size: 32px 32px;
     color: var(--ds-text);
     overflow-x: hidden;
-    transition: background-color 180ms ease, color 180ms ease;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (max-width: 1023px) {
+    section[id] {
+      scroll-margin-top: 7.5rem;
+    }
+  }
+
+  /* A6: Consistent token-driven keyboard focus ring across all browsers */
+  :focus-visible {
+    outline: 2px solid var(--ds-accent);
+    outline-offset: 2px;
   }
 
   ::selection {
@@ -146,7 +168,7 @@
   }
 }
 
-/* Toggleable CRT Scanlines overlay */
+/* Toggleable CRT Scanlines overlay (ON by default only in arcade theme) */
 html[data-scanlines='on'] body::after {
   content: '';
   pointer-events: none;
@@ -165,13 +187,36 @@ html[data-scanlines='on'] body::after {
   opacity: 0.65;
 }
 
+/* Skip link */
+.ds-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background-color: var(--ds-accent);
+  color: var(--ds-accent-ink);
+  border: 2px solid var(--ds-border-strong);
+  font-family: var(--ds-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--ds-radius);
+}
+
+.ds-skip-link:focus {
+  top: 0.75rem;
+}
+
 /* Utility component classes driven solely by tokens */
 .ds-card {
   background-color: var(--ds-surface);
   border: 2px solid var(--ds-border);
   border-radius: var(--ds-radius);
   box-shadow: var(--ds-shadow-card);
-  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    background-color 160ms ease;
 }
 
 .ds-card:hover {
@@ -193,7 +238,9 @@ html[data-scanlines='on'] body::after {
   font-family: var(--ds-font-mono);
   font-weight: 700;
   box-shadow: var(--ds-shadow-card);
-  transition: transform 120ms ease, opacity 120ms ease;
+  transition:
+    transform 120ms ease,
+    opacity 120ms ease;
 }
 
 .ds-btn-primary:hover {
@@ -211,7 +258,9 @@ html[data-scanlines='on'] body::after {
   border: 2px solid var(--ds-border);
   border-radius: var(--ds-radius);
   font-family: var(--ds-font-mono);
-  transition: border-color 120ms ease, background-color 120ms ease;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
 }
 
 .ds-btn-ghost:hover {
@@ -230,7 +279,8 @@ html[data-scanlines='on'] body::after {
 }
 
 @keyframes ds-blink {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -240,6 +290,12 @@ html[data-scanlines='on'] body::after {
 
 .ds-marquee {
   animation: ds-marquee 26s linear infinite;
+}
+
+.ds-marquee-wrap:hover .ds-marquee,
+.ds-marquee-wrap:focus-within .ds-marquee,
+.ds-marquee[data-paused='true'] {
+  animation-play-state: paused;
 }
 
 @keyframes ds-marquee {
@@ -264,7 +320,7 @@ html[data-scanlines='on'] body::after {
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html[data-scanlines='on'] body::after {
-    opacity: 0.2;
+    display: none;
   }
   .ds-blink,
   .ds-marquee {
@@ -272,5 +328,38 @@ html[data-scanlines='on'] body::after {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Printable 1-page resume stylesheet (D3) */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  html[data-scanlines='on'] body::after {
+    display: none !important;
+  }
+  body > #root > div > header,
+  body > #root > div > main,
+  body > #root > div > footer,
+  .ds-no-print {
+    display: none !important;
+  }
+  .ds-print-resume-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .ds-print-resume-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }

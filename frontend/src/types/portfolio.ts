@@ -19,6 +19,14 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface CaseStudy {
+  problem: string;
+  approach: string;
+  result: string;
+  tradeoffs: string[];
+  diagramKind: 'interview-os' | 'gatelms';
+}
+
 export interface BossProject {
   id: string;
   code: string;
@@ -33,6 +41,7 @@ export interface BossProject {
   pillars: string[];
   metrics: ProjectMetric[];
   stack: string[];
+  caseStudy?: CaseStudy;
 }
 
 export interface SideQuest {
@@ -113,6 +122,7 @@ export interface PortfolioData {
     xp: number;
     xpMax: number;
     copyright: string;
+    ticker?: string[];
   };
   social: {
     github: string;

@@ -69,14 +69,14 @@ resource "cloudflare_ruleset" "bot_protection" {
 
   rules {
     action      = "block"
-    description = "Limit burst hits on /api/v1/contact and /api/v1/admin/*"
+    description = "Limit burst hits on /api/v1/contact, /api/v1/admin/*, and /api/v1/hit"
     enabled     = true
-    expression  = "(http.request.uri.path contains \"/api/v1/contact\") or (http.request.uri.path contains \"/api/v1/admin\")"
+    expression  = "(http.request.uri.path contains \"/api/v1/contact\") or (http.request.uri.path contains \"/api/v1/admin\") or (http.request.uri.path contains \"/api/v1/hit\")"
 
     ratelimit {
       characteristics     = ["cf.colo.id", "ip.src"]
       period              = 60
-      requests_per_period = 20
+      requests_per_period = 30
       mitigation_timeout  = 60
     }
   }
