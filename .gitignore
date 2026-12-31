@@ -41,6 +41,8 @@ test_output.txt
 CPJavaLearning/
 *.docx
 *.pdf
+src/Components/
+src/data/
 
 # Editor dirs
 .idea/
