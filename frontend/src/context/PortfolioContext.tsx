@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import canonicalData from '@data/portfolio.json';
 import type { PortfolioData } from '@/types/portfolio';
 import { validateImportedPortfolio } from '@/lib/commandEngine';
+import { initPrivateAnalytics, reportPrivateHit } from '@/lib/analytics';
 
 export const PORTFOLIO_STORAGE_KEY = 'portfolio_overrides_v1';
 export const PORTFOLIO_OVERRIDES_COUNT_KEY = 'portfolio_override_count_v1';
@@ -66,6 +67,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   // Soft probe FastAPI health only when API mode is enabled or in production build.
   // Keeps static local dev console 100% free of aborted proxy errors.
   useEffect(() => {
+    initPrivateAnalytics();
     const shouldProbe =
       import.meta.env.VITE_ENABLE_API === 'true' || import.meta.env.PROD;
     if (!shouldProbe) {
@@ -75,7 +77,10 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     const controller = new AbortController();
     fetch('/api/v1/health', { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('not ok'))))
-      .then(() => setBackendMode('FASTAPI_LIVE'))
+      .then(() => {
+        setBackendMode('FASTAPI_LIVE');
+        reportPrivateHit(window.location.pathname || '/');
+      })
       .catch(() => setBackendMode('LOCAL_STATIC'));
     return () => controller.abort();
   }, []);

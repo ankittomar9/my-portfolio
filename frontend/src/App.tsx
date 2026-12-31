@@ -7,6 +7,7 @@ import { BossProjects } from '@/components/BossProjects';
 import { SideQuests } from '@/components/SideQuests';
 import { SkillsAndStats } from '@/components/SkillsAndStats';
 import { AchievementsAndLog } from '@/components/AchievementsAndLog';
+import { DevOpsSection } from '@/components/DevOpsSection';
 import { ContactSection } from '@/components/ContactSection';
 import { CommandTerminal } from '@/components/CommandTerminal';
 import { ImportModal } from '@/components/ImportModal';
@@ -55,6 +56,7 @@ const PortfolioShell: React.FC = () => {
         <SideQuests />
         <SkillsAndStats />
         <AchievementsAndLog />
+        <DevOpsSection />
         <ContactSection />
       </main>
       <footer className="border-t-2 border-ds-border bg-ds-bg-alt py-6 px-4 text-center font-mono-ds text-[11px] text-ds-text-muted">

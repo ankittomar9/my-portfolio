@@ -14,6 +14,13 @@ frontend/dist/
 frontend/tsconfig.tsbuildinfo
 .vercel/
 
+# Terraform local state & secret vars (G5)
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
 # Secrets & local runtime state (G5)
 .env
 .env.*

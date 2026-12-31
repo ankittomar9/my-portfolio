@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (gitignored) or pass via TF_VAR_* env vars.
+project_name      = "ankit-retro-portfolio"
+github_repo       = "ankittomar9/my-portfolio"
+allowed_origins   = "https://your-domain.vercel.app"
+enable_cloudflare = false
+# cloudflare_zone_id = "your-zone-id"

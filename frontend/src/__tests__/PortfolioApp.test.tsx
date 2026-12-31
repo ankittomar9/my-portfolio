@@ -9,7 +9,7 @@ describe('PortfolioApp Integration', () => {
     globalThis.fetch = vi.fn(() => Promise.reject(new Error('static mode'))) as unknown as typeof fetch;
   });
 
-  test('renders flagship Boss Projects and clearly labeled Learning Side-Quests', () => {
+  test('renders flagship Boss Projects, Learning Side-Quests, and DevOps CI/CD showcase', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Ankit Singh Tomar' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'AI Interview OS' })).toBeInTheDocument();
@@ -18,6 +18,8 @@ describe('PortfolioApp Integration', () => {
     expect(screen.getByText('Fitness Management System')).toBeInTheDocument();
     expect(screen.getByText('Patient Management System')).toBeInTheDocument();
     expect(screen.getByText('Microservices E-Commerce Platform')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'HOW THIS SITE DEPLOYS (CI/CD)' })).toBeInTheDocument();
+    expect(screen.getByText('$0/MO · NO PUBLIC HIT COUNTER')).toBeInTheDocument();
   });
 
   test('privacy gate: phone number pattern is NOT rendered anywhere in the UI', () => {
