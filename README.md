@@ -11,7 +11,7 @@
   <a href="https://www.linkedin.com/in/ankit-singh-tomar/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="https://github.com/ankittomar9"><img src="https://img.shields.io/badge/GitHub-ankittomar9-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="mailto:tomarankit78@gmail.com"><img src="https://img.shields.io/badge/Email-tomarankit78%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="docs/DEPLOYMENT.md"><img src="https://img.shields.io/badge/Live_Site-Pending_Vercel_Connect-FFB800?style=for-the-badge&logo=vercel&logoColor=07080d" alt="Deployment status" /></a>
+  <a href="https://ankit-retro-portfolio.vercel.app"><img src="https://img.shields.io/badge/Live_Site-Online-39FF14?style=for-the-badge&logo=vercel&logoColor=07080d" alt="Live Site" /></a>
 </p>
 
 <p>
@@ -62,7 +62,7 @@
 
 ![Portfolio Demo Tour](docs/media/portfolio-demo.gif)
 
-**[▶ Watch Full HD Walkthrough (MP4, 28s, 1280×800)](docs/media/portfolio-demo.mp4)** · **[Deployment Guide](docs/DEPLOYMENT.md)** · **[Latest Report (V1.4)](collab/gemini/PORTFOLIO-V1-4-REPORT.md)**
+**[🌐 Open Live Portfolio](https://ankit-retro-portfolio.vercel.app)** · **[▶ Watch Full HD Walkthrough (MP4, 28s, 1280×800)](docs/media/portfolio-demo.mp4)** · **[Deployment Guide](docs/DEPLOYMENT.md)** · **[Latest Report (V1.4)](collab/gemini/PORTFOLIO-V1-4-REPORT.md)**
 
 </div>
 

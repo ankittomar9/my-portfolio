@@ -1,6 +1,6 @@
 # Zero-Cost Deployment, CI/CD & Private Analytics Guide ($0/month)
 
-> **Current deployment status:** Ready to deploy. Connect `ankittomar9/my-portfolio` to Vercel Hobby (or add `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` to GitHub repo secrets) to activate live auto-deploys.
+> **Current deployment status:** **LIVE** on Vercel Hobby (`$0/mo`) at **https://ankit-retro-portfolio.vercel.app** — FastAPI health verified (`GET /api/v1/health` → `200 {"mode":"FASTAPI_LIVE","version":"1.4.0"}`). Every push to `master` auto-deploys via Vercel Git Integration.
 
 ---
 
