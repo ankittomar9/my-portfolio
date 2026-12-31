@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.4.0",
   "meta": {
     "playerName": "Ankit Singh Tomar",
-    "handle": "ANKIT.DEV",
+    "handle": "ANKITTOMAR9",
     "title": "Backend, AI Systems & Production Reliability Engineer",
     "class": "Distributed Systems & SRE Architect",
     "location": "Pune / Indore, India · Open to Remote",
@@ -13,7 +13,14 @@
     "level": 4,
     "xp": 9150,
     "xpMax": 10000,
-    "copyright": "© 2026 ANKIT SINGH TOMAR · PRESS [CTRL+K] TO COMMAND"
+    "copyright": "© 2026 Ankit Singh Tomar · Backend, AI Systems & Production Reliability",
+    "ticker": [
+      "AI INTERVIEW OS — DISTRIBUTED TECHNICAL EVALUATION PLATFORM",
+      "GATELMS — GATE CSE STUDY ENGINE WITH AI STUDIO",
+      "3 LIVE THEMES: CRT ARCADE · 16-BIT MIDNIGHT · RETRO HANDHELD",
+      "2M–4M DAILY FINANCIAL TRANSACTIONS SUPPORTED",
+      "TYPE \"help\" IN THE COMMAND SHELL [CTRL/⌘+K]"
+    ]
   },
   "social": {
     "github": "https://github.com/ankittomar9",
@@ -47,8 +54,8 @@
       "pillars": [
         "Full-Stack Observability & Health Probes: Prometheus, Grafana, and Loki distributed telemetry across 8 Spring Cloud services, automated preflight capability probes, API health checks, and scheduled storage cleanup.",
         "Containerized Execution Sandboxes: Judge0 CE with Linux cgroup/ptrace CPU & memory throttling for DSA, plus ephemeral offline (--network none) Docker Maven containers injecting hidden JUnit 5 suites for LLD/Agentic tracks.",
-        "Zero False-Green Reliability: 3-provider LLM failover chain (Gemini -> Groq -> OpenAI / local Ollama) with explicit fallback states, multi-phase JSON repair, and honest ENGINE_UNAVAILABLE / NO_TESTS banners.",
-        "7 Tracks & Multi-Agent Governance: DSA, LLD, HLD (React Flow), SQL (isolated Postgres), Behavioral Voice Duplex (Whisper.cpp), Agentic/MCP, and Troubleshooting — built under G1–G10 collab/ protocol."
+        "Verified Reliability: 3-provider LLM failover chain (Gemini → Groq → OpenAI / local Ollama) with explicit fallback states, multi-phase JSON repair, and clear unavailable-status reporting.",
+        "7 Tracks & Structured Delivery: DSA, LLD, HLD (React Flow), SQL (isolated Postgres), Behavioral Voice Duplex (Whisper.cpp), Agentic/MCP, and Troubleshooting — built with isolated feature branches, documented multi-agent review, and CI test gates."
       ],
       "metrics": [
         { "label": "TEST FILES", "value": "116" },
@@ -69,45 +76,65 @@
         "MongoDB",
         "React 19",
         "Whisper.cpp"
-      ]
+      ],
+      "caseStudy": {
+        "problem": "Raw LLM interviewers cannot safely run candidate code, prevent malformed JSON, or guarantee zero dropped turns during API outages.",
+        "approach": "Wrapped pluggable LLMs in a deterministic Spring Cloud runtime with Judge0 CE & offline Maven sandboxes, 3-provider failover, and Prometheus/Grafana/Loki telemetry.",
+        "result": "7 evaluation tracks, 481 curriculum questions, SHA-256 archived transcripts/recordings, and a verified suite of 116 test files (681 cases / 2,605 assertions).",
+        "tradeoffs": [
+          "Disabled TypeScript in Judge0 isolate due to compilation timeouts; Java, Python 3, and JavaScript run deterministically.",
+          "Kept polyglot persistence (PostgreSQL for ledgers/reports + MongoDB/GridFS for question bank & attachments) behind API Gateway."
+        ],
+        "diagramKind": "interview-os"
+      }
     },
     {
       "id": "gatelms",
       "code": "BOSS-02",
       "title": "GateLMS",
-      "subtitle": "Personal GATE 2028 CSE Study Engine & AI Studio",
+      "subtitle": "GATE CSE Study Engine & AI Studio",
       "level": 95,
       "status": "ACTIVE BUILD",
-      "visibility": "FLAGSHIP BUILD",
-      "repoUrl": "",
+      "visibility": "OPEN SOURCE",
+      "repoUrl": "https://github.com/ankittomar9/GateLMS",
       "demoUrl": "",
-      "summary": "A specialized, single-portal Learning Management System engineered for GATE Computer Science preparation — pairing Kotlin + Spring Boot 3.4 + Flyway + PostgreSQL 16 with a React 19 multi-design-system UI, BYOK AI Studio, KaTeX rendering, and server-side OpenPDF workbook compilation.",
+      "summary": "A specialized, single-portal Learning Management System engineered for GATE Computer Science preparation — pairing Java 21 + Spring Boot 3.4 + Maven + PostgreSQL 16 with a React 19 multi-design-system UI, BYOK AI Studio, KaTeX rendering, and automated study workflows.",
       "pillars": [
-        "Honest-Judge GATE Scoring Engine: Exact MCQ negative marking (-1/3, -2/3), MSQ all-or-nothing, and NAT tolerance verification with dual known-good / deliberate-fail tests.",
+        "Verified GATE Scoring Engine: exact MCQ negative marking (-1/3, -2/3), MSQ all-or-nothing, and NAT tolerance verification, each covered by positive and negative test cases.",
         "4 Live Design Systems: Token-driven instant theme switcher (Classic TUF, Ink, Aurora, Skyline) with paired layouts, FOUC prevention, and zero hardcoded component colors.",
         "Provider-Agnostic AI Studio: Detachable floating panel (Ctrl+J) supporting Gemini and any OpenAI-compatible BYOK provider with rich Markdown, syntax blocks, and KaTeX formulas.",
-        "Server-Side Reference Workbook: Compiles stitched notes, primers, anatomy dossiers, and solved badges into embedded-TTF PDFs via OpenPDF."
+        "Structured Learning Engine: Unified syllabus tracking, revision loops, mock test analytics, and full-stack TypeScript/Java/Python tooling."
       ],
       "metrics": [
-        { "label": "BACKEND UNITS", "value": "181" },
-        { "label": "FE TEST FILES", "value": "56" },
-        { "label": "FE TESTS", "value": "311" },
-        { "label": "DESIGN PRESETS", "value": "4" }
+        { "label": "BACKEND", "value": "JAVA 21" },
+        { "label": "FRONTEND", "value": "REACT 19" },
+        { "label": "DESIGN PRESETS", "value": "4" },
+        { "label": "REPO", "value": "PUBLIC" }
       ],
       "stack": [
-        "Kotlin 2.0",
         "Java 21",
         "Spring Boot 3.4",
+        "Maven",
         "PostgreSQL 16",
         "Flyway",
-        "OpenPDF",
         "React 19",
-        "Vite 6",
+        "TypeScript",
+        "Vite",
         "Tailwind v4",
         "KaTeX",
         "Recharts",
         "Docker"
-      ]
+      ],
+      "caseStudy": {
+        "problem": "General note apps lack negative-marking exam engines, structured topic revisions, KaTeX math fidelity, and zero-lock-in AI tutoring.",
+        "approach": "Built a single-portal LMS with Java 21 + Spring Boot backend, Flyway migrations, token-driven React 19 UI (4 live design presets), and BYOK AI Studio.",
+        "result": "Fast keyboard-first practice, exact MCQ/MSQ/NAT scoring verified by positive and negative tests, and zero vendor lock-in for AI providers.",
+        "tradeoffs": [
+          "Kept BYOK keys in browser storage rather than server databases to eliminate credential liability.",
+          "Prioritized runtime CSS custom properties over heavy CSS-in-JS for instant, zero-reload theme switching."
+        ],
+        "diagramKind": "gatelms"
+      }
     }
   ],
   "sideQuests": [
@@ -122,7 +149,7 @@
       "highlights": [
         "Spring Cloud Gateway + Eureka service discovery across User, Activity & AI services",
         "Keycloak 26 identity provider with OAuth2/OIDC, PKCE, and user sync",
-        "RabbitMQ decoupled telemetry -> async Gemini AI recommendations in MongoDB"
+        "RabbitMQ decoupled telemetry → async Gemini AI recommendations in MongoDB"
       ],
       "stack": ["Java", "Spring Boot", "WebFlux", "Keycloak", "RabbitMQ", "MongoDB", "React"]
     },
@@ -132,7 +159,7 @@
       "title": "Patient Management System",
       "badge": "LEARNING QUEST",
       "type": "Polyglot Messaging Lab",
-      "repoUrl": "",
+      "repoUrl": "https://github.com/ankittomar9/patient-management",
       "summary": "Practice project exploring polyglot inter-service communication (REST, gRPC, Kafka), centralized JWT authentication, and containerized integration testing.",
       "highlights": [
         "REST, gRPC, and Kafka event-driven communication",
@@ -146,35 +173,50 @@
       "code": "LAB-03",
       "title": "Microservices E-Commerce Platform",
       "badge": "LEARNING QUEST",
-      "type": "Resilience & Auth Lab",
-      "repoUrl": "",
-      "summary": "Guided architecture lab implementing API gateway routing, Resilience4j circuit breakers, Keycloak OAuth2/JWT security, and Actuator health checks. (Flagship rebuild planned.)",
+      "type": "Resilience & Monitoring Lab",
+      "repoUrl": "https://github.com/ankittomar9/AdvanceEcommerce",
+      "summary": "Architecture lab implementing API gateway routing, Resilience4j circuit breakers, Keycloak OAuth2/JWT security, and advanced observability checks.",
       "highlights": [
         "Resilience4j Circuit Breaker fault-tolerance patterns",
         "OAuth 2.0 & JWT secured via Keycloak",
-        "Docker Compose orchestration + Actuator monitoring"
+        "Docker Compose orchestration + advanced monitoring"
       ],
       "stack": ["Java", "Spring Boot", "Resilience4j", "Keycloak", "Docker"]
+    },
+    {
+      "id": "job-search-helper",
+      "code": "LAB-04",
+      "title": "Job Search Helper",
+      "badge": "AUTOMATION LAB",
+      "type": "Workflow Automation & FastAPI Tool",
+      "repoUrl": "https://github.com/ankittomar9/Job-Search-Helper-",
+      "summary": "Self-hosted job discovery and application workflow assistant built with Python/FastAPI to organize tracking, tailor drafts, and enforce human-in-the-loop review before submission.",
+      "highlights": [
+        "Centralized portal hub with application funnel tracking & response insights",
+        "Dual-track resume management and outreach draft generation",
+        "Strict human-review gate before any external submission"
+      ],
+      "stack": ["Python", "FastAPI", "Playwright", "SQLite", "HTML/CSS"]
     }
   ],
   "howIWork": [
     {
-      "id": "honest-judge",
+      "id": "verified-results",
       "code": "RULE-01",
-      "title": "Zero Fake Greens (Honest-Judge)",
-      "detail": "Every critical validator, scorer, and sandbox includes known-good PASS and deliberate-fail FAIL checks. When an engine is unavailable, systems report it honestly — never silent success."
+      "title": "Honest Test Results",
+      "detail": "Every critical validator and scorer is tested with both valid inputs and deliberately wrong ones. When a dependency is unavailable, the system reports it plainly — never a silent success."
     },
     {
       "id": "prod-reliability",
       "code": "RULE-02",
       "title": "Production-First Reliability",
-      "detail": "Shaped by 2M–4M daily retail financial transactions: strict P1 SLA ownership, zero-downtime SQL fixes, proactive alerting (Splunk -> Teams), thorough RCAs, and clear shift handovers."
+      "detail": "Shaped by 2M–4M daily retail financial transactions: strict P1 SLA ownership, zero-downtime SQL fixes, proactive alerting (Splunk → Teams), thorough RCAs, and clear shift handovers."
     },
     {
       "id": "multi-agent",
       "code": "RULE-03",
       "title": "Structured Multi-Agent Delivery",
-      "detail": "G1–G10 repo governance: isolated feature branches (never code on master), collab/ review lanes, secret hygiene scans, and automated CI/CD gates on every push."
+      "detail": "Structured delivery: isolated feature branches, documented review lanes, secret-hygiene checks and CI/CD gates on every push."
     }
   ],
   "experience": [
@@ -200,11 +242,11 @@
       "company": "Independent Engineering & Technical Upskilling",
       "role": "Independent Systems Builder & Freelance Technical Contributor",
       "period": "Aug 2024 – Present",
-      "client": "Open-Source AI Systems · Scaler Academy · Taggr Tool Labs",
+      "client": "Open-Source AI Systems · Scaler Academy · Taggr Platform Labs",
       "xpGain": "+3,750 XP · AVAILABLE NOW",
       "highlights": [
         "Architected AI Interview OS (open-source distributed evaluation harness with Judge0 CE sandboxes, Prometheus/Grafana/Loki telemetry, and 2,605 verified assertions) and GateLMS.",
-        "Freelance technical contributor on Scaler's Taggr platform (tool-based tasks, not an employer): produced 4 approved technical video walkthroughs & labs covering Docker, Spring Data JPA, and security configs.",
+        "Independent freelance technical contributor via Scaler's Taggr platform (project-based labs): produced 4 approved video walkthroughs & validation labs on Docker, Spring Data JPA, and security configs.",
         "Built automated data-processing workflows and technical POCs for AI tooling; completed Scaler Academy Java Backend & Distributed Systems Certification (Oct 2024)."
       ]
     }
@@ -225,8 +267,7 @@
         { "name": "Java (8 / 17 / 21)", "level": 92 },
         { "name": "Spring Boot 3.4", "level": 92 },
         { "name": "Spring Cloud / WebFlux", "level": 88 },
-        { "name": "Kotlin 2.0", "level": 80 },
-        { "name": "Python / FastAPI", "level": 78 },
+        { "name": "Python / FastAPI", "level": 80 },
         { "name": "REST / gRPC / JAX-WS XML", "level": 86 }
       ]
     },
@@ -284,7 +325,7 @@
         { "name": "LLM Orchestration & Failover", "level": 88 },
         { "name": "MCP & Tool Guardrails", "level": 84 },
         { "name": "Ollama / Whisper.cpp", "level": 80 },
-        { "name": "Multi-Agent Collab (G1–G10)", "level": 90 }
+        { "name": "AI-assisted development workflows (multi-agent review)", "level": 90 }
       ]
     }
   ],
@@ -323,19 +364,19 @@
     },
     {
       "id": "harness-architect",
-      "title": "Honest-Judge Harness (2,605 Assertions)",
+      "title": "Verified Test Harness (2,605 Assertions)",
       "issuer": "AI Interview OS",
       "date": "2026",
       "tier": "LEGENDARY",
-      "detail": "116 test files / 681 test cases / 2,605 assertions across 7 tracks with Prometheus/Grafana/Loki telemetry and zero fake-green passes."
+      "detail": "116 test files / 681 test cases / 2,605 assertions across 7 tracks with Prometheus/Grafana/Loki telemetry — every pass backed by real assertions."
     },
     {
       "id": "multi-agent-gov",
-      "title": "Multi-Agent Governance (G1–G10)",
+      "title": "AI-Assisted Delivery Governance",
       "issuer": "GateLMS & AI Interview OS",
       "date": "2026",
       "tier": "EPIC",
-      "detail": "Authored the git-transported collab/ protocol coordinating Gemini, Z.ai, Qwen, and human Operator with strict branch & secret hygiene."
+      "detail": "Designed a git-based review protocol coordinating multiple AI coding agents with human review, strict branch hygiene and secret scanning."
     },
     {
       "id": "scaler-java",
@@ -363,8 +404,9 @@
     }
   ],
   "changelog": [
-    { "version": "v1.2.0", "date": "2026-12-31", "note": "Synced verified metrics from both resumes & Antigravity career blueprint: real LinkedIn link, 2M–4M TPS DCR impact, Observability skill tree, How I Work principles, and BGV-safe career timeline." },
-    { "version": "v1.1.0", "date": "2026-12-31", "note": "Added GitHub Actions CI/CD, zero-cost Terraform IaC, Jenkinsfile enterprise mirror, private owner-only analytics, and #devops showcase section." },
-    { "version": "v1.0.0", "date": "2026-12-31", "note": "Launched Retro Gaming Portfolio with 3 switchable themes (CRT Arcade, 16-Bit Midnight, Retro Handheld) and live CLI command engine." }
+    { "version": "v1.4.0", "date": "2026-12-31", "note": "Completed audit remediation: strict schema/range validation, ErrorBoundary, mobile navigation sheet, WCAG AA contrast & 12px+ typography, SEO/OG cards, Case-Study architecture drawer, printable resume view, and honest contact/analytics hardening." },
+    { "version": "v1.2.0", "date": "2026-12-31", "note": "Synced verified experience metrics: real LinkedIn link, 2M–4M daily transaction impact, observability skill tree, working principles, and a verified career timeline." },
+    { "version": "v1.1.0", "date": "2026-12-31", "note": "Added automated CI/CD pipeline, Terraform infrastructure config, Jenkinsfile mirror, private analytics, and deployment documentation." },
+    { "version": "v1.0.0", "date": "2026-12-31", "note": "Initial portfolio release with 3 switchable themes (CRT Arcade, 16-Bit Midnight, Retro Handheld) and interactive command shell." }
   ]
 }

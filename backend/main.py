@@ -1,15 +1,18 @@
-"""Lightweight FastAPI backend for ANKIT.DEV Retro Gaming Portfolio.
+"""Hardened FastAPI backend for Ankit Singh Tomar's portfolio.
 
-Zero-cost deployment ready:
-- Works locally via `uvicorn backend.main:app --reload --port 8000`
-- Works on Vercel Python Serverless via `api/index.py` + `vercel.json` ($0 Hobby)
-- Works on Render Free Tier via `render.yaml` ($0 Web Service)
-
-Security & Honesty Guardrails (G2 / G4 / G5):
-- No wildcard CORS (`ALLOWED_ORIGINS` env allowlist).
-- Admin command endpoint fails closed (403) when `PORTFOLIO_ADMIN_TOKEN` is unset or wrong.
-- Strict dot-path allowlist & URL scheme validation blocking prototype keys and `javascript:`.
-- Contact endpoint reports honest delivery status (`DELIVERED_WEBHOOK` | `SAVED_LOCAL` | `NOT_CONFIGURED`).
+Security & Honesty Guardrails:
+- Strict CORS allowlist (`ALLOWED_ORIGINS`, never wildcard `*`).
+- Admin endpoints (`POST /api/v1/portfolio/command`, `GET /api/v1/admin/metrics`) fail closed (403)
+  when `PORTFOLIO_ADMIN_TOKEN` is unset or mismatched.
+- Strict URL validation (`http://`/`https://` require valid hostname; `mailto:` requires email).
+- Explicit field allowlists + `meta.email` validation on command edits.
+- Per-IP sliding-window rate limits (contact: 5/min, hit: 30/min) + contact honeypot field.
+  Note: in-memory counters reset across serverless cold starts; Cloudflare WAF is the durable layer.
+- Privacy: raw IPs are NEVER stored or forwarded — only daily SHA-256 salted hashes.
+  When `METRICS_SALT` / `PORTFOLIO_ADMIN_TOKEN` are unset, a random per-process salt is generated.
+- Honest Upstash Redis metrics: reads Redis when configured, falls back honestly to
+  `UPSTASH_FALLBACK_MEMORY` if Redis read fails, or `IN_MEMORY_EPHEMERAL` when unconfigured.
+- API docs (`/api/docs`, `/api/openapi.json`) disabled when `PORTFOLIO_ENV=production`.
 """
 
 from __future__ import annotations
@@ -19,7 +22,9 @@ import hmac
 import json
 import os
 import re
-from collections import Counter, deque
+import secrets
+import time
+from collections import Counter, defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -36,10 +41,37 @@ PORTFOLIO_PATH = Path(os.getenv("PORTFOLIO_DATA_PATH", str(REPO_ROOT / "data" / 
 INBOX_PATH = REPO_ROOT / "data" / "inbox.jsonl"
 
 FORBIDDEN_SEGMENTS = {"__proto__", "prototype", "constructor"}
-EDITABLE_ROOTS = {"meta", "social"}
+ALLOWED_META_FIELDS = {
+    "playerName",
+    "handle",
+    "title",
+    "class",
+    "location",
+    "email",
+    "availability",
+    "tagline",
+    "summary",
+    "level",
+    "xp",
+    "xpMax",
+    "copyright",
+}
+ALLOWED_SOCIAL_FIELDS = {"github", "linkedin", "email"}
 URL_FIELDS = {"social.github", "social.linkedin", "social.email"}
+ALLOWED_HIT_PATHS = {
+    "/",
+    "/#home",
+    "/#boss",
+    "/#quests",
+    "/#skills",
+    "/#achievements",
+    "/#experience",
+    "/#devops",
+    "/#contact",
+    "/#resume",
+}
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-FIELD_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9]*$")
+HOST_RE = re.compile(r"^[a-zA-Z0-9.-]+$")
 BOT_UA_RE = re.compile(
     r"(bot|crawler|spider|slurp|mediapartners|facebookexternalhit|linkedinbot|"
     r"whatsapp|telegrambot|discordbot|curl|wget|python-requests|httpx|axios|"
@@ -47,6 +79,9 @@ BOT_UA_RE = re.compile(
     re.IGNORECASE,
 )
 MAX_HIT_EVENTS = 1000
+CONTACT_LIMIT_PER_MIN = 5
+HIT_LIMIT_PER_MIN = 30
+REDIS_TTL_SECONDS = 90 * 24 * 3600
 
 
 class CommandRequest(BaseModel):
@@ -59,11 +94,47 @@ class ContactRequest(BaseModel):
     name: str = Field(..., min_length=2, max_length=100)
     email: str = Field(..., min_length=5, max_length=150)
     message: str = Field(..., min_length=5, max_length=2000)
+    website: str = Field(default="", max_length=200)  # honeypot — must remain empty
 
 
 class HitRequest(BaseModel):
     path: str = Field(..., min_length=1, max_length=120)
     referrer: str = Field(default="", max_length=300)
+
+
+def _allowed_origins() -> list[str]:
+    raw = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
+    origins = [o.strip() for o in raw.split(",") if o.strip() and o.strip() != "*"]
+    return origins or ["http://localhost:5173"]
+
+
+def _is_safe_url(value: str, allow_mailto: bool = True) -> bool:
+    trimmed = (value or "").strip()
+    if not trimmed:
+        return False
+    try:
+        parsed = urlparse(trimmed)
+    except ValueError:
+        return False
+    scheme = parsed.scheme.lower()
+    if scheme in {"http", "https"}:
+        if not trimmed.lower().startswith(("http://", "https://")):
+            return False
+        host = parsed.hostname or ""
+        return bool(host and HOST_RE.match(host) and ("." in host or host == "localhost"))
+    if allow_mailto and scheme == "mailto":
+        return not parsed.netloc and bool(EMAIL_RE.match(parsed.path.strip()))
+    return False
+
+
+def _client_ip(request: Request) -> str:
+    cf_ip = request.headers.get("cf-connecting-ip", "").strip()
+    if cf_ip:
+        return cf_ip[:64]
+    xff = request.headers.get("x-forwarded-for", "").strip()
+    if xff:
+        return xff.split(",")[0].strip()[:64]
+    return request.client.host if request.client else "unknown"
 
 
 def _classify_bot(user_agent: str) -> bool:
@@ -73,8 +144,8 @@ def _classify_bot(user_agent: str) -> bool:
     return bool(BOT_UA_RE.search(ua))
 
 
-def _hash_daily_visitor(ip: str, user_agent: str, utc_date: str) -> str:
-    salt = os.getenv("METRICS_SALT", os.getenv("PORTFOLIO_ADMIN_TOKEN", "local-ephemeral-salt"))
+def _hash_daily_visitor(ip: str, user_agent: str, utc_date: str, process_salt: str) -> str:
+    salt = os.getenv("METRICS_SALT", "") or os.getenv("PORTFOLIO_ADMIN_TOKEN", "") or process_salt
     digest = hashlib.sha256(f"{salt}|{utc_date}|{ip}|{user_agent}".encode("utf-8")).hexdigest()
     return digest[:16]
 
@@ -85,16 +156,29 @@ def _extract_referrer_host(raw_referrer: str) -> str:
         return "direct"
     try:
         parsed = urlparse(trimmed)
-        return parsed.netloc.lower() or "direct"
+        host = (parsed.hostname or "").lower()[:64]
+        return host if host and HOST_RE.match(host) else "direct"
     except ValueError:
         return "direct"
 
 
-async def _upstash_incr(commands: list[list[str]]) -> bool:
+def _normalize_hit_path(raw_path: str) -> str:
+    trimmed = (raw_path or "").strip()
+    if trimmed in ALLOWED_HIT_PATHS:
+        return trimmed
+    return "/other"
+
+
+def _upstash_creds() -> tuple[str, str]:
     url = os.getenv("UPSTASH_REDIS_REST_URL", "").strip().rstrip("/")
     token = os.getenv("UPSTASH_REDIS_REST_TOKEN", "").strip()
+    return url, token
+
+
+async def _upstash_pipeline(commands: list[list[Any]]) -> list[Any] | None:
+    url, token = _upstash_creds()
     if not url or not token:
-        return False
+        return None
     try:
         async with httpx.AsyncClient(timeout=3.0) as client:
             resp = await client.post(
@@ -102,9 +186,13 @@ async def _upstash_incr(commands: list[list[str]]) -> bool:
                 headers={"Authorization": f"Bearer {token}"},
                 json=commands,
             )
-        return 200 <= resp.status_code < 300
-    except httpx.HTTPError:
-        return False
+        if 200 <= resp.status_code < 300:
+            body = resp.json()
+            if isinstance(body, list):
+                return body
+        return None
+    except (httpx.HTTPError, ValueError):
+        return None
 
 
 def _verify_admin_token(x_admin_token: str | None) -> None:
@@ -114,21 +202,6 @@ def _verify_admin_token(x_admin_token: str | None) -> None:
             status_code=403,
             detail="Admin token missing, invalid, or PORTFOLIO_ADMIN_TOKEN not configured (fail-closed).",
         )
-
-
-def _allowed_origins() -> list[str]:
-    raw = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
-    origins = [o.strip() for o in raw.split(",") if o.strip() and o.strip() != "*"]
-    return origins or ["http://localhost:5173"]
-
-
-def _is_safe_url(value: str, allow_mailto: bool = True) -> bool:
-    try:
-        parsed = urlparse(value.strip())
-    except ValueError:
-        return False
-    allowed = {"http", "https"} | ({"mailto"} if allow_mailto else set())
-    return parsed.scheme.lower() in allowed and bool(parsed.netloc or parsed.path)
 
 
 def _load_portfolio(path: Path | None = None) -> dict[str, Any]:
@@ -147,11 +220,14 @@ def _save_portfolio(data: dict[str, Any], path: Path | None = None) -> bool:
 
 
 def create_app() -> FastAPI:
+    is_prod = os.getenv("PORTFOLIO_ENV", "development").lower() == "production"
+    enable_docs = os.getenv("ENABLE_API_DOCS", "false" if is_prod else "true").lower() == "true"
+
     app = FastAPI(
-        title="ANKIT.DEV Retro Portfolio API",
-        version="1.0.0",
-        docs_url="/api/docs",
-        openapi_url="/api/openapi.json",
+        title="Ankit Singh Tomar — Portfolio API",
+        version="1.4.0",
+        docs_url="/api/docs" if enable_docs else None,
+        openapi_url="/api/openapi.json" if enable_docs else None,
     )
 
     app.add_middleware(
@@ -162,57 +238,89 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type", "X-Admin-Token"],
     )
 
+    process_salt = secrets.token_hex(16)
     hit_events: deque[dict[str, Any]] = deque(maxlen=MAX_HIT_EVENTS)
+    rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+
+    def _check_rate_limit(scope: str, ip: str, limit: int, window_sec: float = 60.0) -> None:
+        now = time.monotonic()
+        key = f"{scope}:{ip}"
+        q = rate_buckets[key]
+        while q and now - q[0] >= window_sec:
+            q.popleft()
+        if len(q) >= limit:
+            raise HTTPException(
+                status_code=429,
+                detail=f"Rate limit exceeded ({limit} requests per minute). Please try again shortly.",
+            )
+        q.append(now)
 
     def _record_event(kind: str, path: str, referrer: str, request: Request) -> dict[str, Any]:
         now = datetime.now(timezone.utc)
         utc_date = now.strftime("%Y-%m-%d")
         ua = request.headers.get("user-agent", "")
-        ip = request.client.host if request.client else "unknown"
+        ip = _client_ip(request)
+        norm_path = path if kind == "redirect" else _normalize_hit_path(path)
         event = {
             "kind": kind,
-            "path": path[:120],
+            "path": norm_path[:64],
             "referrer": _extract_referrer_host(referrer),
             "isBot": _classify_bot(ua),
-            "visitorHash": _hash_daily_visitor(ip, ua, utc_date),
+            "visitorHash": _hash_daily_visitor(ip, ua, utc_date, process_salt),
             "date": utc_date,
             "ts": now.isoformat(),
         }
         hit_events.append(event)
         return event
 
+    async def _persist_event_redis(event: dict[str, Any]) -> bool:
+        bucket = "bots" if event["isBot"] else "humans"
+        cmds: list[list[Any]] = [
+            ["INCR", "portfolio:hits:total"],
+            ["INCR", f"portfolio:hits:{bucket}"],
+            ["SADD", f"portfolio:uniques:{event['date']}", event["visitorHash"]],
+            ["EXPIRE", f"portfolio:uniques:{event['date']}", REDIS_TTL_SECONDS],
+        ]
+        if event["kind"] == "redirect":
+            cmds.extend(
+                [
+                    ["INCR", f"portfolio:redirect:{event['path']}"],
+                    ["EXPIRE", f"portfolio:redirect:{event['path']}", REDIS_TTL_SECONDS],
+                ]
+            )
+        else:
+            cmds.extend(
+                [
+                    ["INCR", f"portfolio:path:{event['path']}"],
+                    ["EXPIRE", f"portfolio:path:{event['path']}", REDIS_TTL_SECONDS],
+                    ["INCR", f"portfolio:ref:{event['referrer']}"],
+                    ["EXPIRE", f"portfolio:ref:{event['referrer']}", REDIS_TTL_SECONDS],
+                ]
+            )
+        return (await _upstash_pipeline(cmds)) is not None
+
     @app.get("/api/v1/health")
     def health() -> dict[str, Any]:
+        url, token = _upstash_creds()
         return {
             "status": "ok",
             "version": app.version,
             "mode": "FASTAPI_LIVE",
             "adminConfigured": bool(os.getenv("PORTFOLIO_ADMIN_TOKEN")),
             "webhookConfigured": bool(os.getenv("CONTACT_WEBHOOK_URL")),
-            "upstashConfigured": bool(
-                os.getenv("UPSTASH_REDIS_REST_URL") and os.getenv("UPSTASH_REDIS_REST_TOKEN")
-            ),
+            "upstashConfigured": bool(url and token),
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }
 
     @app.post("/api/v1/hit", status_code=202)
     async def record_hit(payload: HitRequest, request: Request) -> dict[str, str]:
-        # Silent owner-only ingestion — never echoes visitor hash or counters publicly.
+        _check_rate_limit("hit", _client_ip(request), HIT_LIMIT_PER_MIN)
         event = _record_event("pageview", payload.path, payload.referrer, request)
-        bucket = "bots" if event["isBot"] else "humans"
-        await _upstash_incr(
-            [
-                ["INCR", "portfolio:hits:total"],
-                ["INCR", f"portfolio:hits:{bucket}"],
-                ["INCR", f"portfolio:path:{event['path']}"],
-                ["INCR", f"portfolio:ref:{event['referrer']}"],
-                ["SADD", f"portfolio:uniques:{event['date']}", event["visitorHash"]],
-            ]
-        )
+        await _persist_event_redis(event)
         return {"status": "recorded"}
 
     @app.get("/api/v1/admin/metrics")
-    def get_admin_metrics(
+    async def get_admin_metrics(
         x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
     ) -> dict[str, Any]:
         _verify_admin_token(x_admin_token)
@@ -220,18 +328,48 @@ def create_app() -> FastAPI:
         human_events = [e for e in events if not e["isBot"]]
         bot_events = [e for e in events if e["isBot"]]
         redirects = [e for e in events if e["kind"] == "redirect"]
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+        total_hits = len(events)
+        human_hits = len(human_events)
+        bot_hits = len(bot_events)
+        unique_daily = len({(e["date"], e["visitorHash"]) for e in human_events})
+
+        url, token = _upstash_creds()
+        storage_mode = "IN_MEMORY_EPHEMERAL"
+        if url and token:
+            res = await _upstash_pipeline(
+                [
+                    ["GET", "portfolio:hits:total"],
+                    ["GET", "portfolio:hits:humans"],
+                    ["GET", "portfolio:hits:bots"],
+                    ["SCARD", f"portfolio:uniques:{today}"],
+                ]
+            )
+            if res is not None and len(res) == 4:
+                def _as_int(item: Any) -> int:
+                    val = item.get("result") if isinstance(item, dict) else None
+                    try:
+                        return int(val) if val is not None else 0
+                    except (TypeError, ValueError):
+                        return 0
+
+                total_hits = _as_int(res[0])
+                human_hits = _as_int(res[1])
+                bot_hits = _as_int(res[2])
+                unique_daily = _as_int(res[3])
+                storage_mode = "UPSTASH_REDIS"
+            else:
+                storage_mode = "UPSTASH_FALLBACK_MEMORY"
+
         return {
-            "storageMode": (
-                "UPSTASH_REDIS"
-                if (os.getenv("UPSTASH_REDIS_REST_URL") and os.getenv("UPSTASH_REDIS_REST_TOKEN"))
-                else "IN_MEMORY_EPHEMERAL"
-            ),
+            "storageMode": storage_mode,
             "windowCapacity": MAX_HIT_EVENTS,
-            "totalHits": len(events),
-            "humanHits": len(human_events),
-            "botHits": len(bot_events),
-            "uniqueDailyVisitors": len({(e["date"], e["visitorHash"]) for e in human_events}),
-            "topPaths": dict(Counter(e["path"] for e in human_events).most_common(10)),
+            "totalHits": total_hits,
+            "humanHits": human_hits,
+            "botHits": bot_hits,
+            "uniqueDailyVisitors": unique_daily,
+            "topPaths": dict(Counter(e["path"] for e in human_events if e["kind"] == "pageview").most_common(10)),
             "topReferrers": dict(Counter(e["referrer"] for e in human_events).most_common(10)),
             "redirectClicks": dict(Counter(e["path"] for e in redirects).most_common(10)),
             "privacyNote": "Only SHA-256 daily salted visitor hashes are retained; raw IPs are never stored.",
@@ -255,11 +393,17 @@ def create_app() -> FastAPI:
             raise HTTPException(status_code=400, detail="Forbidden path segment blocked.")
 
         root_key, field_key = segments
-        if root_key not in EDITABLE_ROOTS or not FIELD_RE.match(field_key):
+        if root_key == "meta" and field_key not in ALLOWED_META_FIELDS:
+            raise HTTPException(status_code=400, detail=f"Field meta.{field_key} is not editable.")
+        if root_key == "social" and field_key not in ALLOWED_SOCIAL_FIELDS:
+            raise HTTPException(status_code=400, detail=f"Field social.{field_key} is not editable.")
+        if root_key not in {"meta", "social"}:
             raise HTTPException(status_code=400, detail="Only safe meta.* and social.* fields are editable.")
 
+        if payload.path == "meta.email" and not EMAIL_RE.match(payload.value.strip()):
+            raise HTTPException(status_code=400, detail="Invalid email address for meta.email.")
         if payload.path in URL_FIELDS and not _is_safe_url(payload.value, allow_mailto=True):
-            raise HTTPException(status_code=400, detail="Invalid URL scheme. Only http, https, or mailto allowed.")
+            raise HTTPException(status_code=400, detail="Invalid URL scheme or hostname.")
 
         data = _load_portfolio()
         target_obj = data.get(root_key)
@@ -275,7 +419,7 @@ def create_app() -> FastAPI:
                 raise HTTPException(status_code=400, detail=f"{payload.path} cannot be negative.")
             target_obj[field_key] = num
         else:
-            target_obj[field_key] = payload.value
+            target_obj[field_key] = payload.value.strip()
 
         persisted = _save_portfolio(data)
         return {
@@ -287,15 +431,22 @@ def create_app() -> FastAPI:
 
     @app.post("/api/v1/contact")
     async def submit_contact(payload: ContactRequest, request: Request) -> JSONResponse:
+        if payload.website.strip():
+            raise HTTPException(status_code=400, detail="Submission rejected.")
+        ip = _client_ip(request)
+        _check_rate_limit("contact", ip, CONTACT_LIMIT_PER_MIN)
+
         if not EMAIL_RE.match(payload.email.strip()):
             raise HTTPException(status_code=400, detail="Invalid email address format.")
 
+        now = datetime.now(timezone.utc)
+        ua = request.headers.get("user-agent", "")
         record = {
             "name": payload.name.strip(),
             "email": payload.email.strip(),
             "message": payload.message.strip(),
-            "receivedAt": datetime.now(timezone.utc).isoformat(),
-            "clientIp": request.client.host if request.client else "unknown",
+            "receivedAt": now.isoformat(),
+            "senderHash": _hash_daily_visitor(ip, ua, now.strftime("%Y-%m-%d"), process_salt),
         }
 
         webhook_url = os.getenv("CONTACT_WEBHOOK_URL", "").strip()
@@ -303,7 +454,7 @@ def create_app() -> FastAPI:
             if not _is_safe_url(webhook_url, allow_mailto=False):
                 return JSONResponse(
                     status_code=500,
-                    content={"status": "WEBHOOK_MISCONFIGURED", "detail": "Webhook URL must use http/https."},
+                    content={"status": "WEBHOOK_MISCONFIGURED", "detail": "Webhook URL must use http:// or https://."},
                 )
             try:
                 async with httpx.AsyncClient(timeout=6.0) as client:
@@ -339,28 +490,28 @@ def create_app() -> FastAPI:
             status_code=202,
             content={
                 "status": "NOT_CONFIGURED",
-                "detail": "No CONTACT_WEBHOOK_URL set. Please configure a webhook or use the email button.",
+                "detail": "Direct email delivery is active because no webhook is configured.",
             },
         )
 
     @app.get("/go/{target}")
-    def redirect_target(target: str, request: Request) -> RedirectResponse:
+    async def redirect_target(target: str, request: Request) -> RedirectResponse:
         data = _load_portfolio()
         social = data.get("social", {})
+        boss_by_id = {p.get("id"): p.get("repoUrl", "") for p in data.get("bossProjects", [])}
         targets = {
             "github": social.get("github", ""),
             "linkedin": social.get("linkedin", ""),
             "email": social.get("email", ""),
-            "ai-interview-os": next(
-                (p.get("repoUrl", "") for p in data.get("bossProjects", []) if p.get("id") == "ai-interview-os"),
-                "",
-            ),
+            "ai-interview-os": boss_by_id.get("ai-interview-os", ""),
+            "gatelms": boss_by_id.get("gatelms", ""),
         }
         key = target.lower()
         url = targets.get(key, "")
         if not url or not _is_safe_url(url, allow_mailto=True):
             raise HTTPException(status_code=404, detail=f"Unknown or unconfigured redirect target: {target}")
-        _record_event("redirect", f"/go/{key}", request.headers.get("referer", ""), request)
+        event = _record_event("redirect", f"/go/{key}", request.headers.get("referer", ""), request)
+        await _persist_event_redis(event)
         return RedirectResponse(url=url, status_code=307)
 
     return app

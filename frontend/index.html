@@ -4,41 +4,96 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07080d" />
+    <title>Ankit Singh Tomar — Backend, AI Systems &amp; Production Reliability Engineer</title>
     <meta
       name="description"
-      content="Ankit Singh Tomar — Retro Gaming Developer Portfolio featuring AI Interview OS, GateLMS, 3 live switchable themes, and an interactive command console."
+      content="Ankit Singh Tomar — Backend, AI Systems &amp; Production Reliability Engineer. Flagship projects AI Interview OS and GateLMS, production experience at Cognizant / Macy's, skills, certifications and contact."
     />
-    <title>ANKIT.DEV // Retro Gaming Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:title"
+      content="Ankit Singh Tomar — Backend, AI Systems &amp; Production Reliability Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Flagship projects AI Interview OS and GateLMS, 2M–4M daily transaction reliability at Cognizant / Macy's, skills, certifications and contact."
+    />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:url" content="__SITE_URL__/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Ankit Singh Tomar — Backend, AI Systems &amp; Production Reliability Engineer"
+    />
+    <meta
+      name="twitter:description"
+      content="Flagship projects AI Interview OS and GateLMS, production reliability at Cognizant / Macy's, skills and contact."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ankit Singh Tomar",
+        "jobTitle": "Backend, AI Systems & Production Reliability Engineer",
+        "email": "mailto:tomarankit78@gmail.com",
+        "url": "__SITE_URL__/",
+        "sameAs": [
+          "https://github.com/ankittomar9",
+          "https://www.linkedin.com/in/ankit-singh-tomar/"
+        ]
+      }
+    </script>
+
+    <!-- Non-blocking Google Fonts (renders cleanly with system monospace/sans fallbacks) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- FOUC-prevention boot script (respects manual layout override & arcade-only scanlines default) -->
     <script>
       (function () {
         var validDesigns = ['arcade', 'cyber', 'handheld'];
         var validLayouts = ['arcade', 'bento', 'editorial'];
-        var defaultLayoutMap = {
-          arcade: 'arcade',
-          cyber: 'bento',
-          handheld: 'editorial',
-        };
+        var defaultLayoutMap = { arcade: 'arcade', cyber: 'bento', handheld: 'editorial' };
+        var metaColors = { arcade: '#07080d', cyber: '#090e1f', handheld: '#e8ebd5' };
         try {
           var d = localStorage.getItem('portfolio_design');
           var design = validDesigns.indexOf(d) !== -1 ? d : 'arcade';
+          var hasOverride = localStorage.getItem('portfolio_layout_override') === 'true';
           var l = localStorage.getItem('portfolio_layout');
-          var layout = validLayouts.indexOf(l) !== -1 ? l : defaultLayoutMap[design];
+          var layout =
+            hasOverride && validLayouts.indexOf(l) !== -1 ? l : defaultLayoutMap[design];
+          var reduced =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           var s = localStorage.getItem('portfolio_scanlines');
-          var scanlines = s === 'off' ? 'off' : 'on';
+          var scanlines =
+            s === 'on' || s === 'off' ? s : design === 'arcade' && !reduced ? 'on' : 'off';
           document.documentElement.setAttribute('data-design', design);
           document.documentElement.setAttribute('data-layout', layout);
           document.documentElement.setAttribute('data-scanlines', scanlines);
-          var metaColors = {
-            arcade: '#07080d',
-            cyber: '#090e1f',
-            handheld: '#e8ebd5',
-          };
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', metaColors[design]);
         } catch (e) {
@@ -50,6 +105,17 @@
     </script>
   </head>
   <body>
+    <noscript>
+      <div style="padding:2rem;font-family:monospace;max-width:42rem;margin:0 auto">
+        <h1>Ankit Singh Tomar</h1>
+        <p>Backend, AI Systems &amp; Production Reliability Engineer</p>
+        <p>Email: <a href="mailto:tomarankit78@gmail.com">tomarankit78@gmail.com</a></p>
+        <p>
+          <a href="https://github.com/ankittomar9">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/ankit-singh-tomar/">LinkedIn</a>
+        </p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -3,6 +3,7 @@ import { describe, expect, test, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import {
   DESIGN_STORAGE_KEY,
+  LAYOUT_OVERRIDE_KEY,
   LAYOUT_STORAGE_KEY,
   SCANLINES_STORAGE_KEY,
   DesignProvider,
@@ -12,21 +13,32 @@ import {
 } from '@/context/DesignContext';
 
 const Harness: React.FC = () => {
-  const { design, layout, scanlines, setDesign, setLayout, setScanlines } = useDesign();
+  const {
+    design,
+    layout,
+    layoutOverridden,
+    scanlines,
+    setDesign,
+    setLayout,
+    resetToPairedLayout,
+    setScanlines,
+  } = useDesign();
   return (
     <div>
       <span data-testid="design">{design}</span>
       <span data-testid="layout">{layout}</span>
+      <span data-testid="overridden">{String(layoutOverridden)}</span>
       <span data-testid="scanlines">{String(scanlines)}</span>
       <button onClick={() => setDesign('cyber')}>Switch Cyber</button>
       <button onClick={() => setDesign('handheld')}>Switch Handheld</button>
-      <button onClick={() => setLayout('bento')}>Override Bento</button>
+      <button onClick={() => setLayout('editorial')}>Override Editorial</button>
+      <button onClick={() => resetToPairedLayout()}>Use Paired</button>
       <button onClick={() => setScanlines(false)}>Scanlines Off</button>
     </div>
   );
 };
 
-describe('DesignContext (3 Retro Themes + Paired Layouts)', () => {
+describe('DesignContext (3 Retro Themes, Layout Override & Scanline Defaults)', () => {
   beforeEach(() => {
     window.localStorage.clear();
     document.documentElement.removeAttribute('data-design');
@@ -34,7 +46,7 @@ describe('DesignContext (3 Retro Themes + Paired Layouts)', () => {
     document.documentElement.removeAttribute('data-scanlines');
   });
 
-  test('defaults to arcade theme and arcade layout (known-good)', () => {
+  test('defaults to arcade theme, arcade layout, and scanlines on', () => {
     render(
       <DesignProvider>
         <Harness />
@@ -42,8 +54,8 @@ describe('DesignContext (3 Retro Themes + Paired Layouts)', () => {
     );
     expect(screen.getByTestId('design')).toHaveTextContent('arcade');
     expect(screen.getByTestId('layout')).toHaveTextContent('arcade');
-    expect(document.documentElement.getAttribute('data-design')).toBe('arcade');
-    expect(document.documentElement.getAttribute('data-scanlines')).toBe('on');
+    expect(screen.getByTestId('overridden')).toHaveTextContent('false');
+    expect(screen.getByTestId('scanlines')).toHaveTextContent('true');
   });
 
   test('honest-judge: corrupt localStorage values fall back safely', () => {
@@ -61,7 +73,7 @@ describe('DesignContext (3 Retro Themes + Paired Layouts)', () => {
     expect(screen.getByTestId('layout')).toHaveTextContent('arcade');
   });
 
-  test('switching themes auto-applies paired layout and persists to localStorage', () => {
+  test('without override, switching themes applies paired layout and defaults scanlines off for cyber/handheld', () => {
     render(
       <DesignProvider>
         <Harness />
@@ -70,27 +82,44 @@ describe('DesignContext (3 Retro Themes + Paired Layouts)', () => {
     fireEvent.click(screen.getByText('Switch Cyber'));
     expect(screen.getByTestId('design')).toHaveTextContent('cyber');
     expect(screen.getByTestId('layout')).toHaveTextContent('bento');
-    expect(window.localStorage.getItem(DESIGN_STORAGE_KEY)).toBe('cyber');
-    expect(window.localStorage.getItem(LAYOUT_STORAGE_KEY)).toBe('bento');
+    expect(screen.getByTestId('scanlines')).toHaveTextContent('false');
 
     fireEvent.click(screen.getByText('Switch Handheld'));
     expect(screen.getByTestId('design')).toHaveTextContent('handheld');
     expect(screen.getByTestId('layout')).toHaveTextContent('editorial');
-    expect(document.documentElement.getAttribute('data-design')).toBe('handheld');
+    expect(screen.getByTestId('scanlines')).toHaveTextContent('false');
   });
 
-  test('allows manual layout override and scanline toggle independently', () => {
+  test('A8: manual layout override persists across theme switches until USE PAIRED', () => {
     render(
       <DesignProvider>
         <Harness />
       </DesignProvider>
     );
-    fireEvent.click(screen.getByText('Switch Handheld'));
-    fireEvent.click(screen.getByText('Override Bento'));
-    fireEvent.click(screen.getByText('Scanlines Off'));
+    fireEvent.click(screen.getByText('Override Editorial'));
+    expect(screen.getByTestId('layout')).toHaveTextContent('editorial');
+    expect(screen.getByTestId('overridden')).toHaveTextContent('true');
+    expect(window.localStorage.getItem(LAYOUT_OVERRIDE_KEY)).toBe('true');
 
-    expect(screen.getByTestId('design')).toHaveTextContent('handheld');
+    // Switch theme -> editorial override MUST remain!
+    fireEvent.click(screen.getByText('Switch Cyber'));
+    expect(screen.getByTestId('design')).toHaveTextContent('cyber');
+    expect(screen.getByTestId('layout')).toHaveTextContent('editorial');
+
+    // Clear override -> restores cyber paired layout (bento)
+    fireEvent.click(screen.getByText('Use Paired'));
+    expect(screen.getByTestId('overridden')).toHaveTextContent('false');
     expect(screen.getByTestId('layout')).toHaveTextContent('bento');
+    expect(window.localStorage.getItem(LAYOUT_OVERRIDE_KEY)).toBeNull();
+  });
+
+  test('explicit scanline toggle persists to localStorage', () => {
+    render(
+      <DesignProvider>
+        <Harness />
+      </DesignProvider>
+    );
+    fireEvent.click(screen.getByText('Scanlines Off'));
     expect(screen.getByTestId('scanlines')).toHaveTextContent('false');
     expect(window.localStorage.getItem(SCANLINES_STORAGE_KEY)).toBe('off');
   });

@@ -1,4 +1,5 @@
-fastapi>=0.115.0
-uvicorn>=0.32.0
-pydantic>=2.9.0
-httpx>=0.27.0
+# Pinned Python dependencies for Vercel/Render FastAPI runtime (keep synced with backend/requirements.txt & api/requirements.txt)
+fastapi==0.135.2
+uvicorn==0.42.0
+pydantic==2.12.5
+httpx==0.28.1

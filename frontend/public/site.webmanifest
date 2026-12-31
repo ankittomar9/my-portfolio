@@ -1,0 +1,20 @@
+{
+  "name": "Ankit Singh Tomar — Backend, AI Systems & Production Reliability Engineer",
+  "short_name": "ANKITTOMAR9",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#07080d",
+  "background_color": "#07080d",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

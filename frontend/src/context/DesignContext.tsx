@@ -4,6 +4,7 @@ import { playSfx } from '@/lib/sfx';
 
 export const DESIGN_STORAGE_KEY = 'portfolio_design';
 export const LAYOUT_STORAGE_KEY = 'portfolio_layout';
+export const LAYOUT_OVERRIDE_KEY = 'portfolio_layout_override';
 export const SCANLINES_STORAGE_KEY = 'portfolio_scanlines';
 export const SFX_STORAGE_KEY = 'portfolio_sfx';
 
@@ -36,7 +37,7 @@ export const DESIGN_META: Record<
     description: 'Midnight indigo cyberdeck bento with electric cyan',
     pairedLayout: 'bento',
     themeColor: '#090e1f',
-    swatch: ['#090e1f', '#00e5ff', '#ff3b8d'],
+    swatch: ['#090e1f', '#00e5ff', '#b873f9'],
   },
   handheld: {
     label: 'Retro Handheld',
@@ -44,17 +45,19 @@ export const DESIGN_META: Record<
     description: 'Light olive/cream dot-matrix cartridge manual',
     pairedLayout: 'editorial',
     themeColor: '#e8ebd5',
-    swatch: ['#e8ebd5', '#314f23', '#b9382c'],
+    swatch: ['#e8ebd5', '#314f23', '#a52f22'],
   },
 };
 
 export interface DesignContextType {
   design: DesignPreset;
   layout: LayoutVariant;
+  layoutOverridden: boolean;
   scanlines: boolean;
   sfxEnabled: boolean;
   setDesign: (preset: DesignPreset) => void;
   setLayout: (layout: LayoutVariant) => void;
+  resetToPairedLayout: () => void;
   setScanlines: (on: boolean) => void;
   setSfxEnabled: (on: boolean) => void;
 }
@@ -82,6 +85,24 @@ function writeStorage(key: string, value: string): void {
   }
 }
 
+function removeStorage(key: string): void {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.removeItem(key);
+    }
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+function prefersReducedMotion(): boolean {
+  try {
+    return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  } catch {
+    return false;
+  }
+}
+
 export function resolveDesign(raw: string | null): DesignPreset {
   if (raw && (VALID_DESIGNS as string[]).includes(raw)) {
     return raw as DesignPreset;
@@ -96,13 +117,33 @@ export function resolveLayout(raw: string | null, fallbackDesign: DesignPreset):
   return DESIGN_META[fallbackDesign].pairedLayout;
 }
 
+function resolveDefaultScanlines(design: DesignPreset): boolean {
+  return design === 'arcade' && !prefersReducedMotion();
+}
+
 export const DesignProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [design, setDesignState] = useState<DesignPreset>(() => resolveDesign(readStorage(DESIGN_STORAGE_KEY)));
-  const [layout, setLayoutState] = useState<LayoutVariant>(() =>
-    resolveLayout(readStorage(LAYOUT_STORAGE_KEY), resolveDesign(readStorage(DESIGN_STORAGE_KEY)))
+  const [design, setDesignState] = useState<DesignPreset>(() =>
+    resolveDesign(readStorage(DESIGN_STORAGE_KEY))
   );
-  const [scanlines, setScanlinesState] = useState<boolean>(() => readStorage(SCANLINES_STORAGE_KEY) !== 'off');
-  const [sfxEnabled, setSfxEnabledState] = useState<boolean>(() => readStorage(SFX_STORAGE_KEY) === 'on');
+  const [layoutOverridden, setLayoutOverridden] = useState<boolean>(
+    () => readStorage(LAYOUT_OVERRIDE_KEY) === 'true'
+  );
+  const [layout, setLayoutState] = useState<LayoutVariant>(() => {
+    const initialDesign = resolveDesign(readStorage(DESIGN_STORAGE_KEY));
+    if (readStorage(LAYOUT_OVERRIDE_KEY) === 'true') {
+      return resolveLayout(readStorage(LAYOUT_STORAGE_KEY), initialDesign);
+    }
+    return DESIGN_META[initialDesign].pairedLayout;
+  });
+  const [scanlines, setScanlinesState] = useState<boolean>(() => {
+    const stored = readStorage(SCANLINES_STORAGE_KEY);
+    if (stored === 'on') return true;
+    if (stored === 'off') return false;
+    return resolveDefaultScanlines(resolveDesign(readStorage(DESIGN_STORAGE_KEY)));
+  });
+  const [sfxEnabled, setSfxEnabledState] = useState<boolean>(
+    () => readStorage(SFX_STORAGE_KEY) === 'on'
+  );
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -117,18 +158,40 @@ export const DesignProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const setDesign = (preset: DesignPreset) => {
     const valid = resolveDesign(preset);
-    const paired = DESIGN_META[valid].pairedLayout;
     setDesignState(valid);
-    setLayoutState(paired);
     writeStorage(DESIGN_STORAGE_KEY, valid);
-    writeStorage(LAYOUT_STORAGE_KEY, paired);
+
+    // A8: Preserve manual layout override when switching theme.
+    if (!layoutOverridden) {
+      const paired = DESIGN_META[valid].pairedLayout;
+      setLayoutState(paired);
+      writeStorage(LAYOUT_STORAGE_KEY, paired);
+    }
+
+    // B1: If user has not explicitly picked a scanlines setting, follow theme default.
+    const explicitScanlines = readStorage(SCANLINES_STORAGE_KEY);
+    if (explicitScanlines !== 'on' && explicitScanlines !== 'off') {
+      setScanlinesState(resolveDefaultScanlines(valid));
+    }
+
     playSfx('select', sfxEnabled);
   };
 
   const setLayout = (nextLayout: LayoutVariant) => {
     const valid = resolveLayout(nextLayout, design);
     setLayoutState(valid);
+    setLayoutOverridden(true);
     writeStorage(LAYOUT_STORAGE_KEY, valid);
+    writeStorage(LAYOUT_OVERRIDE_KEY, 'true');
+    playSfx('blip', sfxEnabled);
+  };
+
+  const resetToPairedLayout = () => {
+    const paired = DESIGN_META[design].pairedLayout;
+    setLayoutState(paired);
+    setLayoutOverridden(false);
+    removeStorage(LAYOUT_OVERRIDE_KEY);
+    writeStorage(LAYOUT_STORAGE_KEY, paired);
     playSfx('blip', sfxEnabled);
   };
 
@@ -151,10 +214,12 @@ export const DesignProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       value={{
         design,
         layout,
+        layoutOverridden,
         scanlines,
         sfxEnabled,
         setDesign,
         setLayout,
+        resetToPairedLayout,
         setScanlines,
         setSfxEnabled,
       }}

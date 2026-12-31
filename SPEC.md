@@ -39,6 +39,6 @@ A fast, responsive, retro gaming-inspired developer portfolio for **Ankit Singh 
 1. `cd frontend && npm run build` exits 0 with zero TypeScript/Vite errors.
 2. `cd frontend && npm test -- --run` passes all Vitest suites (G3 4-number metrics + G4 honest-judge tests).
 3. `python -m pytest backend/tests` passes all FastAPI tests (G4 known-good + deliberate-fail).
-4. Hardcoded-color purge gate: 0 hex literals in `frontend/src/**/*.{ts,tsx}` outside `DesignContext.tsx` swatches and tests.
-5. Secret scan gate: 0 secrets, tokens, or phone numbers in tracked files.
-6. Multi-theme visual verification in browser (Arcade, Cyber, Handheld + Command Terminal).
+4. Hardcoded-color purge gate: 0 matches for 6/8-digit hex literals (`#[0-9a-fA-F]{6}(?![0-9a-zA-Z_-])|#[0-9a-fA-F]{8}(?![0-9a-zA-Z_-])`) in `frontend/src/**/*.{ts,tsx}` outside `DesignContext.tsx` swatches and tests (all source colors use 6-digit hex convention), plus 0 banned Tailwind palette classes (`bg-black`, etc.).
+5. Secret scan gate: 0 secrets, tokens, or phone numbers across all tracked text files.
+6. Multi-theme visual verification in browser (Arcade, Cyber, Handheld + mobile 390px + Command Terminal + Case-Study Drawer).

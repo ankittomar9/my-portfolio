@@ -41,13 +41,6 @@ test_output.txt
 CPJavaLearning/
 *.docx
 *.pdf
-src/Components/About.tsx
-src/Components/Contact.tsx
-src/Components/Experience.tsx
-src/Components/Hero.tsx
-src/Components/Projects.tsx
-src/Components/Skills.tsx
-src/data/
 
 # Editor dirs
 .idea/

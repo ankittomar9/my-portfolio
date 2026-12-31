@@ -1,13 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Terminal, X } from 'lucide-react';
 import { useDesign } from '@/context/DesignContext';
 import { usePortfolio } from '@/context/PortfolioContext';
-import { executeCommand } from '@/lib/commandEngine';
+import { AUTOCOMPLETE_COMMANDS, COMMAND_LIST, executeCommand } from '@/lib/commandEngine';
 import { playSfx } from '@/lib/sfx';
+import { useDialogFocus } from '@/lib/useDialogFocus';
 
 interface LogEntry {
   id: number;
-  kind: 'input' | 'ok' | 'err';
+  kind: 'input' | 'ok' | 'err' | 'help';
   text: string;
 }
 
@@ -22,9 +23,25 @@ const QUICK_COMMANDS = [
   'konami',
 ];
 
+function isEditableElement(el: EventTarget | null): boolean {
+  if (!(el instanceof HTMLElement)) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
 export const CommandTerminal: React.FC = () => {
-  const { design, layout, scanlines, sfxEnabled, setDesign, setLayout, setScanlines, setSfxEnabled } =
-    useDesign();
+  const {
+    design,
+    layout,
+    layoutOverridden,
+    scanlines,
+    sfxEnabled,
+    setDesign,
+    setLayout,
+    resetToPairedLayout,
+    setScanlines,
+    setSfxEnabled,
+  } = useDesign();
   const {
     data,
     backendMode,
@@ -32,6 +49,7 @@ export const CommandTerminal: React.FC = () => {
     terminalOpen,
     setTerminalOpen,
     setImportModalOpen,
+    setResumeOpen,
     updatePortfolio,
     resetPortfolio,
     exportJson,
@@ -42,20 +60,25 @@ export const CommandTerminal: React.FC = () => {
   const [history, setHistory] = useState<string[]>([]);
   const [historyIdx, setHistoryIdx] = useState<number>(-1);
   const [logs, setLogs] = useState<LogEntry[]>([
-    { id: 1, kind: 'ok', text: 'ANKIT.DEV RETRO COMMAND SHELL v1.0 READY.' },
-    { id: 2, kind: 'ok', text: 'Type "help" to explore live editing, themes, and navigation commands.' },
+    { id: 1, kind: 'ok', text: `${data.meta.handle} COMMAND SHELL v${data.schemaVersion} READY.` },
+    { id: 2, kind: 'ok', text: 'Type "help" (or press Tab to autocomplete) for commands.' },
   ]);
   const nextIdRef = useRef(3);
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
+  const handleClose = useCallback(() => setTerminalOpen(false), [setTerminalOpen]);
+  const dialogRef = useDialogFocus(terminalOpen, handleClose);
+
+  // A11: Ignore Ctrl/Cmd+K inside other inputs/textareas; always allow closing when open.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        if (!terminalOpen && isEditableElement(e.target)) {
+          return;
+        }
         e.preventDefault();
         setTerminalOpen(!terminalOpen);
-      } else if (e.key === 'Escape' && terminalOpen) {
-        setTerminalOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -63,13 +86,7 @@ export const CommandTerminal: React.FC = () => {
   }, [setTerminalOpen, terminalOpen]);
 
   useEffect(() => {
-    if (terminalOpen) {
-      window.setTimeout(() => inputRef.current?.focus(), 30);
-    }
-  }, [terminalOpen]);
-
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    endRef.current?.scrollIntoView?.({ behavior: 'smooth' });
   }, [logs]);
 
   const runCommand = (raw: string) => {
@@ -83,12 +100,17 @@ export const CommandTerminal: React.FC = () => {
     const result = executeCommand(trimmed, data, {
       setDesign,
       setLayout,
+      resetToPairedLayout,
       setScanlines,
       setSfxEnabled,
       navigate: (sectionId) => {
         setTerminalOpen(false);
+        if (sectionId === 'resume') {
+          setResumeOpen(true);
+          return;
+        }
         const el = document.getElementById(sectionId);
-        el?.scrollIntoView({ behavior: 'smooth' });
+        el?.scrollIntoView?.({ behavior: 'smooth' });
       },
       updatePortfolio,
       resetPortfolio,
@@ -102,6 +124,7 @@ export const CommandTerminal: React.FC = () => {
       getStateSummary: () => ({
         design,
         layout,
+        layoutOverridden,
         scanlines,
         sfxEnabled,
         backendMode,
@@ -117,55 +140,69 @@ export const CommandTerminal: React.FC = () => {
       return;
     }
 
+    const isHelp = trimmed.toLowerCase() === 'help';
     const outputEntries: LogEntry[] = result.lines.map((line) => ({
       id: nextIdRef.current++,
       kind: result.ok ? 'ok' : 'err',
       text: line,
     }));
+    if (isHelp) {
+      outputEntries.push({ id: nextIdRef.current++, kind: 'help', text: 'help-table' });
+    }
 
     setLogs((prev) => [...prev, inputEntry, ...outputEntries]);
   };
 
   if (!terminalOpen) {
+    // A4: Hidden below sm (keep header button on mobile); >= 44px touch target where visible.
     return (
       <button
         type="button"
         onClick={() => setTerminalOpen(true)}
         aria-label="Open floating command shell"
-        className="ds-btn-primary fixed bottom-5 right-5 z-30 flex items-center gap-2 px-3.5 py-2.5 text-xs"
+        className="ds-btn-primary fixed bottom-5 right-5 z-30 hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-xs min-h-11 min-w-11"
       >
         <Terminal className="h-4 w-4" />
-        <span className="hidden sm:inline">CMD</span>
+        <span>CMD</span>
       </button>
     );
   }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Portfolio Command Terminal"
-      onClick={() => setTerminalOpen(false)}
+      aria-labelledby="command-shell-title"
     >
+      <button
+        type="button"
+        aria-label="Close command shell backdrop"
+        onClick={handleClose}
+        tabIndex={-1}
+        className="fixed inset-0 bg-ds-scrim backdrop-blur-sm border-0 cursor-default"
+      />
       <div
-        className="ds-card-featured w-full max-w-3xl overflow-hidden flex flex-col max-h-[82vh]"
-        onClick={(e) => e.stopPropagation()}
+        ref={dialogRef}
+        className="relative z-10 ds-card-featured w-full max-w-3xl overflow-hidden flex flex-col max-h-[82vh]"
       >
         <div className="flex items-center justify-between border-b-2 border-ds-border bg-ds-bg-alt px-4 py-3">
-          <div className="flex items-center gap-2 font-mono-ds text-xs font-bold text-ds-accent">
+          <h2
+            id="command-shell-title"
+            className="flex items-center gap-2 font-mono-ds text-xs font-bold text-ds-accent"
+          >
             <Terminal className="h-4 w-4" />
-            ANKIT.DEV // INTERACTIVE COMMAND SHELL
-          </div>
+            {data.meta.handle} // COMMAND SHELL v{data.schemaVersion}
+          </h2>
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline font-mono-ds text-[10px] text-ds-text-muted">
-              ESC to close · ↑/↓ history
+            <span className="hidden sm:inline font-mono-ds text-xs text-ds-text-muted">
+              ESC close · Tab complete · ↑/↓ history
             </span>
             <button
               type="button"
-              onClick={() => setTerminalOpen(false)}
+              onClick={handleClose}
               aria-label="Close command shell"
-              className="ds-btn-ghost p-1"
+              className="ds-btn-ghost p-1.5 min-h-10 min-w-10 flex items-center justify-center"
             >
               <X className="h-4 w-4" />
             </button>
@@ -178,28 +215,46 @@ export const CommandTerminal: React.FC = () => {
               key={cmd}
               type="button"
               onClick={() => runCommand(cmd)}
-              className="border border-ds-border bg-ds-chip px-2 py-0.5 font-mono-ds text-[10px] text-ds-text hover:border-ds-accent hover:text-ds-accent rounded-ds transition-colors"
+              className="border border-ds-border bg-ds-chip px-2.5 py-1 font-mono-ds text-xs text-ds-text hover:border-ds-accent hover:text-ds-accent rounded-ds transition-colors"
             >
               {cmd}
             </button>
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto bg-ds-bg px-4 py-3 font-mono-ds text-xs space-y-1">
-          {logs.map((entry) => (
-            <pre
-              key={entry.id}
-              className={`whitespace-pre-wrap break-words font-mono-ds ${
-                entry.kind === 'input'
-                  ? 'text-ds-accent-2 font-bold mt-2'
-                  : entry.kind === 'err'
-                  ? 'text-ds-danger'
-                  : 'text-ds-text'
-              }`}
-            >
-              {entry.text}
-            </pre>
-          ))}
+        <div
+          role="log"
+          aria-live="polite"
+          className="flex-1 overflow-y-auto bg-ds-bg px-4 py-3 font-mono-ds text-xs space-y-1.5"
+        >
+          {logs.map((entry) =>
+            entry.kind === 'help' ? (
+              <div
+                key={entry.id}
+                className="grid grid-cols-1 sm:grid-cols-[minmax(220px,1.2fr)_1.4fr] gap-x-4 gap-y-1.5 border border-ds-border bg-ds-bg-alt p-3 rounded-ds"
+              >
+                {COMMAND_LIST.map((row) => (
+                  <React.Fragment key={row.cmd}>
+                    <span className="text-ds-accent font-semibold break-words">{row.cmd}</span>
+                    <span className="text-ds-text-muted">{row.desc}</span>
+                  </React.Fragment>
+                ))}
+              </div>
+            ) : (
+              <pre
+                key={entry.id}
+                className={`whitespace-pre-wrap break-words font-mono-ds ${
+                  entry.kind === 'input'
+                    ? 'text-ds-accent-2 font-bold mt-2'
+                    : entry.kind === 'err'
+                      ? 'text-ds-danger'
+                      : 'text-ds-text'
+                }`}
+              >
+                {entry.text}
+              </pre>
+            )
+          )}
           <div ref={endRef} />
         </div>
 
@@ -214,11 +269,18 @@ export const CommandTerminal: React.FC = () => {
           <span className="font-mono-ds text-sm font-bold text-ds-accent">&gt;</span>
           <input
             ref={inputRef}
+            data-autofocus="true"
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'ArrowUp' && history.length > 0) {
+              if (e.key === 'Tab') {
+                e.preventDefault();
+                const prefix = input.trim().toLowerCase();
+                if (!prefix) return;
+                const match = AUTOCOMPLETE_COMMANDS.find((c) => c.startsWith(prefix));
+                if (match) setInput(match);
+              } else if (e.key === 'ArrowUp' && history.length > 0) {
                 e.preventDefault();
                 const nextIdx = Math.min(history.length - 1, historyIdx + 1);
                 setHistoryIdx(nextIdx);
@@ -236,10 +298,10 @@ export const CommandTerminal: React.FC = () => {
               }
             }}
             placeholder='Try: set meta.tagline "Building reliable AI systems" or theme cyber'
-            className="flex-1 bg-transparent font-mono-ds text-xs sm:text-sm text-ds-text focus:outline-none"
+            className="flex-1 bg-ds-bg border border-ds-border px-2.5 py-1.5 font-mono-ds text-xs sm:text-sm text-ds-text rounded-ds focus:border-ds-accent"
             aria-label="Command input"
           />
-          <button type="submit" className="ds-btn-primary px-3 py-1.5 text-xs">
+          <button type="submit" className="ds-btn-primary px-3.5 py-2 text-xs min-h-10">
             RUN
           </button>
         </form>

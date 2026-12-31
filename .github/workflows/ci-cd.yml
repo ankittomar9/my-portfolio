@@ -6,6 +6,8 @@ on:
       - master
       - "feat/**"
       - "fix/**"
+      - "docs/**"
+      - "**-fixup-**"
   pull_request:
     branches:
       - master
@@ -19,7 +21,7 @@ concurrency:
 
 jobs:
   frontend-ci:
-    name: Frontend Build & Vitest (G3)
+    name: Frontend Build, Lint & Vitest (G3)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -38,25 +40,45 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: ESLint (TypeScript, React Hooks, jsx-a11y)
+        run: npm run lint
+
       - name: Run Vitest suite
         run: npm test -- --run
 
       - name: Build production bundle
         run: npm run build
 
-      - name: Hardcoded hex-color purge gate
+      - name: Corrected hex-color gate (6/8-digit PCRE) + self-test
         run: |
-          if grep -rnE '#[0-9a-fA-F]{3,8}\b' src \
-            --include='*.ts' --include='*.tsx' \
-            --exclude='DesignContext.tsx' \
-            --exclude-dir='__tests__'; then
+          PATTERN='#[0-9a-fA-F]{6}(?![0-9a-zA-Z_-])|#[0-9a-fA-F]{8}(?![0-9a-zA-Z_-])'
+          GOOD_COUNT=$(printf '#feed #badges #contact\n' | grep -cP "$PATTERN" || true)
+          BAD_COUNT=$(printf '#abcdef #ffffff80\n' | grep -oP "$PATTERN" | wc -l)
+          if [ "$GOOD_COUNT" -ne 0 ] || [ "$BAD_COUNT" -ne 2 ]; then
+            echo "::error::Hex gate self-test failed (good=$GOOD_COUNT want 0, bad=$BAD_COUNT want 2)"
+            exit 1
+          fi
+          if grep -rnP "$PATTERN" src --include='*.ts' --include='*.tsx' --exclude='DesignContext.tsx' --exclude-dir='__tests__'; then
             echo "::error::Hardcoded hex literal detected outside index.css and DesignContext.tsx"
             exit 1
           fi
-          echo "HEX_GATE: 0 matches (PASS)"
+          echo "HEX_GATE: 0 matches (self-test PASS)"
+
+      - name: Tailwind palette-class gate (Q1) + self-test
+        run: |
+          PALETTE='(bg|text|border|ring|from|to|via|divide|fill|stroke)-(black|white|gray|slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-[0-9]+)?(/[0-9]+)?\b'
+          if ! printf 'bg-black/75\n' | grep -qE "$PALETTE"; then
+            echo "::error::Palette gate self-test failed on bg-black/75"
+            exit 1
+          fi
+          if grep -rnE "$PALETTE" src --include='*.tsx' --exclude-dir='__tests__'; then
+            echo "::error::Banned Tailwind palette class detected in component source"
+            exit 1
+          fi
+          echo "PALETTE_GATE: 0 matches (self-test PASS)"
 
   backend-ci:
-    name: Backend FastAPI & pytest (G4)
+    name: Backend FastAPI, Requirements Sync & pytest (G4)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -67,24 +89,33 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Verify pinned requirements sync (root, api, backend)
+        run: |
+          diff -u <(grep -v '^#' requirements.txt) <(grep -v '^#' api/requirements.txt)
+          diff -u <(grep -v '^#' requirements.txt) <(grep -v '^#' backend/requirements.txt)
+          echo "REQUIREMENTS_SYNC: PASS"
+
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt pytest
+          pip install -r requirements.txt pytest
+
+      - name: Verify Vercel serverless entrypoint imports cleanly
+        run: python -c "import api.index; assert api.index.app is not None; print('IMPORT_API_INDEX: PASS')"
 
       - name: Run honest-judge pytest suite
         run: python -m pytest backend/tests -v
 
   governance-scan:
-    name: Secret & Privacy Scan (G5)
+    name: Secret & Privacy Scan (G5 — All Tracked Files)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify no secrets or personal phone numbers in tracked files
+      - name: Verify no secrets or personal phone numbers across all tracked text files
         run: |
-          if git grep -nE '(\+91[[:space:]-]?[0-9]{10}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,})' -- data/ frontend/src/ backend/ collab/ docs/ infra/; then
+          if git grep -InE '(\+91[[:space:]-]?[0-9]{10}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|vercel_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]+|hooks\.slack\.com/services/|discord(app)?\.com/api/webhooks/|-----BEGIN [A-Z ]*PRIVATE KEY-----)' -- . ':!docs/media/' ':!collab/qwen/evidence/' ':!collab/z/evidence/' ':!.github/workflows/ci-cd.yml' ':!Jenkinsfile'; then
             echo "::error::Potential secret or phone number detected in repository!"
             exit 1
           fi
@@ -142,16 +173,16 @@ jobs:
             echo "configured=true" >> "$GITHUB_OUTPUT"
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "Vercel secrets not yet set in GitHub Actions; skipping CLI deploy (Vercel Git Integration can still deploy directly)."
+            echo "::warning::Deploy skipped — VERCEL_TOKEN/ORG_ID/PROJECT_ID secrets are not configured yet. Connect Vercel in repository settings."
           fi
 
-      - name: Deploy production build via Vercel CLI
+      - name: Deploy production build via pinned Vercel CLI
         if: steps.check_secrets.outputs.configured == 'true'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
-          npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
-          npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
-          npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@41.4.1 pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx --yes vercel@41.4.1 build --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@41.4.1 deploy --prebuilt --prod --token="$VERCEL_TOKEN"

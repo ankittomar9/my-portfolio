@@ -11,6 +11,7 @@ import { DevOpsSection } from '@/components/DevOpsSection';
 import { ContactSection } from '@/components/ContactSection';
 import { CommandTerminal } from '@/components/CommandTerminal';
 import { ImportModal } from '@/components/ImportModal';
+import { ResumeModal } from '@/components/ResumeModal';
 import { playSfx } from '@/lib/sfx';
 
 const KONAMI_SEQ = [
@@ -26,10 +27,45 @@ const KONAMI_SEQ = [
   'a',
 ];
 
+const KNOWN_SECTIONS = new Set([
+  'home',
+  'boss',
+  'quests',
+  'skills',
+  'achievements',
+  'experience',
+  'devops',
+  'contact',
+]);
+
 const PortfolioShell: React.FC = () => {
   const { sfxEnabled } = useDesign();
-  const { data, toast, unlockKonami } = usePortfolio();
+  const { data, toast, unlockKonami, setResumeOpen } = usePortfolio();
   const bufferRef = useRef<string[]>([]);
+
+  // A5: Support deep links (/#contact, /#resume) on initial load and hashchange.
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+      if (!hash) return;
+      if (hash === 'resume') {
+        setResumeOpen(true);
+        return;
+      }
+      if (KNOWN_SECTIONS.has(hash)) {
+        const el = document.getElementById(hash);
+        if (el) {
+          el.scrollIntoView?.({ behavior: 'auto' });
+        }
+      }
+    };
+    const timer = window.setTimeout(handleHash, 80);
+    window.addEventListener('hashchange', handleHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('hashchange', handleHash);
+    };
+  }, [setResumeOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -49,8 +85,11 @@ const PortfolioShell: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <a href="#main-content" className="ds-skip-link">
+        Skip to content
+      </a>
       <Header />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <HeroSection />
         <BossProjects />
         <SideQuests />
@@ -59,13 +98,14 @@ const PortfolioShell: React.FC = () => {
         <DevOpsSection />
         <ContactSection />
       </main>
-      <footer className="border-t-2 border-ds-border bg-ds-bg-alt py-6 px-4 text-center font-mono-ds text-[11px] text-ds-text-muted">
+      <footer className="border-t-2 border-ds-border bg-ds-bg-alt py-6 px-4 text-center font-mono-ds text-xs text-ds-text-muted">
         {data.meta.copyright}
       </footer>
 
       {toast && (
         <div
           role="status"
+          aria-live="polite"
           className="ds-card-featured fixed bottom-20 right-5 z-50 px-4 py-2.5 font-mono-ds text-xs font-bold text-ds-accent"
         >
           {toast}
@@ -74,6 +114,7 @@ const PortfolioShell: React.FC = () => {
 
       <CommandTerminal />
       <ImportModal />
+      <ResumeModal />
     </div>
   );
 };
