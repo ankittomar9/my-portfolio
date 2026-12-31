@@ -182,7 +182,7 @@ export const COMMAND_LIST: { cmd: string; desc: string }[] = [
   { cmd: 'set social.<field> "<url>"', desc: 'Update github, linkedin, or email URL (scheme validated)' },
   { cmd: 'add achievement "<title>" "<issuer>" "<date>"', desc: 'Unlock a new trophy in the Trophy Cabinet' },
   { cmd: 'add quest "<title>" "<stackCSV>" "<summary>"', desc: 'Add a new learning side-quest card' },
-  { cmd: 'add skill <category> "<name>" <0-100>', desc: 'Add or update a skill (backend|frontend|data|devops|ai)' },
+  { cmd: 'add skill <category> "<name>" <0-100>', desc: 'Add or update a skill (backend|observability|data|devops|frontend|ai)' },
   { cmd: 'ls boss | ls quests', desc: 'List flagship Boss builds or learning side-quests' },
   { cmd: 'stats | whoami | status', desc: 'Inspect player profile, edits, and backend mode' },
   { cmd: 'export | import | reset', desc: 'Download JSON, import JSON, or reset local overrides' },
@@ -399,7 +399,7 @@ export function executeCommand(
 
       if (entity === 'skill') {
         if (tokens.length < 5) {
-          return { ok: false, sfx: 'error', lines: ['USAGE: add skill <backend|frontend|data|devops|ai> "<name>" <0-100>'] };
+          return { ok: false, sfx: 'error', lines: ['USAGE: add skill <backend|observability|data|devops|frontend|ai> "<name>" <0-100>'] };
         }
         const cat = tokens[2].toLowerCase();
         const name = tokens[3];

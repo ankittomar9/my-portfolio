@@ -41,9 +41,17 @@ export interface SideQuest {
   title: string;
   badge: string;
   type: string;
+  repoUrl?: string;
   summary: string;
   highlights: string[];
   stack: string[];
+}
+
+export interface WorkPrinciple {
+  id: string;
+  code: string;
+  title: string;
+  detail: string;
 }
 
 export interface ExperienceItem {
@@ -115,6 +123,7 @@ export interface PortfolioData {
   coreStats: StatBar[];
   bossProjects: BossProject[];
   sideQuests: SideQuest[];
+  howIWork?: WorkPrinciple[];
   experience: ExperienceItem[];
   education: EducationItem[];
   skills: SkillCategory[];

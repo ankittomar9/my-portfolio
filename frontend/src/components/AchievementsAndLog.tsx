@@ -94,6 +94,22 @@ export const AchievementsAndLog: React.FC = () => {
                 </ul>
               </article>
             ))}
+
+            {data.howIWork && data.howIWork.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {data.howIWork.map((principle) => (
+                  <article key={principle.id} className="ds-card p-4">
+                    <span className="inline-block font-mono-ds text-[10px] font-bold px-2 py-0.5 bg-ds-chip border border-ds-border text-ds-accent-2 rounded-ds mb-2">
+                      {principle.code}
+                    </span>
+                    <h4 className="font-mono-ds text-xs font-bold text-ds-text mb-1.5">
+                      {principle.title}
+                    </h4>
+                    <p className="text-xs text-ds-text-muted leading-relaxed">{principle.detail}</p>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="space-y-5">

@@ -1,7 +1,8 @@
 import React from 'react';
-import { BookMarked, Compass } from 'lucide-react';
+import { BookMarked, Compass, ExternalLink } from 'lucide-react';
 import { useDesign } from '@/context/DesignContext';
 import { usePortfolio } from '@/context/PortfolioContext';
+import { isSafeUrl } from '@/lib/commandEngine';
 
 export const SideQuests: React.FC = () => {
   const { layout } = useDesign();
@@ -67,15 +68,27 @@ export const SideQuests: React.FC = () => {
               </ul>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 pt-3 border-t border-ds-border">
-              {quest.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="font-mono-ds text-[10px] px-2 py-0.5 bg-ds-bg-alt border border-ds-border text-ds-text-muted rounded-ds"
+            <div className="pt-3 border-t border-ds-border space-y-3">
+              <div className="flex flex-wrap gap-1.5">
+                {quest.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="font-mono-ds text-[10px] px-2 py-0.5 bg-ds-bg-alt border border-ds-border text-ds-text-muted rounded-ds"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              {quest.repoUrl && isSafeUrl(quest.repoUrl, false) && (
+                <a
+                  href={quest.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono-ds text-[11px] font-bold text-ds-accent hover:underline"
                 >
-                  {tech}
-                </span>
-              ))}
+                  VIEW LAB REPO <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
             </div>
           </article>
           );

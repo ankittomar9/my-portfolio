@@ -1,122 +1,74 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "meta": {
     "playerName": "Ankit Singh Tomar",
     "handle": "ANKIT.DEV",
-    "title": "Backend & AI Systems Engineer",
-    "class": "Distributed Systems Architect",
-    "location": "Pune, Maharashtra, India",
+    "title": "Backend, AI Systems & Production Reliability Engineer",
+    "class": "Distributed Systems & SRE Architect",
+    "location": "Pune / Indore, India · Open to Remote",
     "email": "tomarankit78@gmail.com",
-    "availability": "OPEN FOR QUESTS · BACKEND / FULL-STACK / AI SYSTEMS",
-    "tagline": "Engineering deterministic AI harnesses, resilient microservices, and multi-agent developer workflows.",
-    "summary": "Software Engineer with ~3 years of production experience in Java, Spring Boot, cloud migrations, and high-volume financial platforms at Cognizant (Macy's Financial Services). Focused on building rigorous systems end-to-end — from isolated Docker execution sandboxes and multi-agent governance protocols to fast, multi-theme React interfaces.",
-    "level": 3,
-    "xp": 8650,
+    "availability": "IMMEDIATE JOINER · BACKEND / AI SYSTEMS / PROD RELIABILITY",
+    "tagline": "Engineering deterministic AI harnesses, resilient Java/Spring Boot microservices, and 2M–4M/day transaction-grade observability.",
+    "summary": "Engineer with ~3 years of enterprise experience at Cognizant (Macy's Financial Services DCR) owning 24/7 L2/L3 reliability, Java/Spring Boot APIs, cloud migrations (OCI/AWS), and middleware observability (Splunk, ELK, TIBCO, IBM MQ) — paired with independent AI systems architecture (AI Interview OS, GateLMS). Rated 5/5 in both 2022 and 2023 appraisals. Available immediately for full-time or contract roles.",
+    "level": 4,
+    "xp": 9150,
     "xpMax": 10000,
     "copyright": "© 2026 ANKIT SINGH TOMAR · PRESS [CTRL+K] TO COMMAND"
   },
   "social": {
     "github": "https://github.com/ankittomar9",
-    "linkedin": "https://www.linkedin.com/",
+    "linkedin": "https://www.linkedin.com/in/ankit-singh-tomar/",
     "email": "mailto:tomarankit78@gmail.com"
   },
   "heroCounters": [
-    {
-      "id": "exp",
-      "label": "YEARS EXP",
-      "value": "3+",
-      "hint": "Cognizant · Financial POS"
-    },
-    {
-      "id": "boss",
-      "label": "BOSS BUILDS",
-      "value": "02",
-      "hint": "AI Interview OS & GateLMS"
-    },
-    {
-      "id": "qbank",
-      "label": "CURRICULUM",
-      "value": "481+",
-      "hint": "Questions across 29 topics"
-    },
-    {
-      "id": "tests",
-      "label": "VERIFIED TESTS",
-      "value": "992+",
-      "hint": "681 Interview OS + 311 GateLMS"
-    }
+    { "id": "exp", "label": "ENTERPRISE EXP", "value": "~3 YRS", "hint": "Cognizant · Macy's DCR" },
+    { "id": "tps", "label": "DAILY VOLUME", "value": "2M–4M", "hint": "Financial POS txns / day" },
+    { "id": "rating", "label": "APPRAISALS", "value": "5 / 5", "hint": "2022 & 2023 consecutive" },
+    { "id": "tests", "label": "VERIFIED TESTS", "value": "992+", "hint": "681 Interview OS + 311 GateLMS" }
   ],
   "coreStats": [
-    {
-      "id": "backend",
-      "label": "BACKEND / JAVA",
-      "value": 92
-    },
-    {
-      "id": "sysdesign",
-      "label": "SYSTEM DESIGN",
-      "value": 88
-    },
-    {
-      "id": "ai",
-      "label": "AI & AGENTS",
-      "value": 86
-    },
-    {
-      "id": "devops",
-      "label": "CLOUD / DEVOPS",
-      "value": 82
-    }
+    { "id": "backend", "label": "BACKEND / JAVA", "value": 92 },
+    { "id": "observability", "label": "OBS / SRE / RCA", "value": 91 },
+    { "id": "ai", "label": "AI & HARNESSES", "value": 87 },
+    { "id": "devops", "label": "CLOUD / DEVOPS", "value": 84 }
   ],
   "bossProjects": [
     {
       "id": "ai-interview-os",
       "code": "BOSS-01",
       "title": "AI Interview OS",
-      "subtitle": "Extensible Technical Evaluation Harness & AI Practice Arena",
+      "subtitle": "Distributed Technical Evaluation Platform & AI Harness",
       "level": 99,
       "status": "COMPLETED",
       "visibility": "OPEN SOURCE",
       "repoUrl": "https://github.com/ankittomar9/ai-interview-os",
       "demoUrl": "",
-      "summary": "Turns raw LLMs into deterministic, trustworthy technical interviewers and Socratic coaches — featuring zero-trust code execution sandboxes, 7 evaluation tracks, multi-provider hot-failover, and cryptographic SHA-256 session AutoVault archival.",
+      "summary": "Turns raw LLMs into deterministic, trustworthy technical interviewers and Socratic coaches — combining isolated execution sandboxes, Prometheus/Grafana/Loki observability across Spring Cloud microservices, 3-provider failover chains, and SHA-256 AutoVault archival.",
       "pillars": [
-        "7 Evaluation Tracks: DSA (Judge0 CE), LLD (Offline Docker Maven), HLD (React Flow Whiteboard), SQL (Isolated PostgreSQL), Behavioral Voice Duplex, Agentic Engineering & MCP, and System Troubleshooting.",
-        "Zero False-Green Harness: Reports honest ENGINE_UNAVAILABLE or NO_TESTS rather than hallucinated passes; 3-provider LLM failover chain (Gemini -> Groq -> Local Ollama) with 100% offline purity mode.",
-        "Multi-Service Architecture: 6 Spring Boot 3.4 microservices + Whisper.cpp local STT sidecar + React 19 / Vite 8 / Monaco IDE + AutoVault SHA-256 manifest archival.",
-        "G1–G10 Multi-Agent Governance: Strict collab/ lanes (Gemini, Z.ai, Qwen, Operator), 4-number test reporting, and secret hygiene."
+        "Full-Stack Observability & Health Probes: Prometheus, Grafana, and Loki distributed telemetry across 8 Spring Cloud services, automated preflight capability probes, API health checks, and scheduled storage cleanup.",
+        "Containerized Execution Sandboxes: Judge0 CE with Linux cgroup/ptrace CPU & memory throttling for DSA, plus ephemeral offline (--network none) Docker Maven containers injecting hidden JUnit 5 suites for LLD/Agentic tracks.",
+        "Zero False-Green Reliability: 3-provider LLM failover chain (Gemini -> Groq -> OpenAI / local Ollama) with explicit fallback states, multi-phase JSON repair, and honest ENGINE_UNAVAILABLE / NO_TESTS banners.",
+        "7 Tracks & Multi-Agent Governance: DSA, LLD, HLD (React Flow), SQL (isolated Postgres), Behavioral Voice Duplex (Whisper.cpp), Agentic/MCP, and Troubleshooting — built under G1–G10 collab/ protocol."
       ],
       "metrics": [
-        {
-          "label": "TEST FILES",
-          "value": "116"
-        },
-        {
-          "label": "TEST CASES",
-          "value": "681"
-        },
-        {
-          "label": "ASSERTIONS",
-          "value": "2,605"
-        },
-        {
-          "label": "TRACKS",
-          "value": "7"
-        }
+        { "label": "TEST FILES", "value": "116" },
+        { "label": "TEST CASES", "value": "681" },
+        { "label": "ASSERTIONS", "value": "2,605" },
+        { "label": "TRACKS", "value": "7" }
       ],
       "stack": [
         "Java 21",
         "Spring Boot 3.4",
         "Spring Cloud",
-        "PostgreSQL",
-        "MongoDB",
+        "Prometheus",
+        "Grafana",
+        "Loki",
         "Docker",
         "Judge0 CE",
+        "PostgreSQL",
+        "MongoDB",
         "React 19",
-        "Monaco IDE",
-        "React Flow",
-        "Whisper.cpp",
-        "Ollama"
+        "Whisper.cpp"
       ]
     },
     {
@@ -137,22 +89,10 @@
         "Server-Side Reference Workbook: Compiles stitched notes, primers, anatomy dossiers, and solved badges into embedded-TTF PDFs via OpenPDF."
       ],
       "metrics": [
-        {
-          "label": "BACKEND UNITS",
-          "value": "181"
-        },
-        {
-          "label": "FE TEST FILES",
-          "value": "56"
-        },
-        {
-          "label": "FE TESTS",
-          "value": "311"
-        },
-        {
-          "label": "DESIGN PRESETS",
-          "value": "4"
-        }
+        { "label": "BACKEND UNITS", "value": "181" },
+        { "label": "FE TEST FILES", "value": "56" },
+        { "label": "FE TESTS", "value": "311" },
+        { "label": "DESIGN PRESETS", "value": "4" }
       ],
       "stack": [
         "Kotlin 2.0",
@@ -176,77 +116,96 @@
       "code": "LAB-01",
       "title": "Fitness Management System",
       "badge": "LEARNING QUEST",
-      "type": "Full-Stack Microservices Practice",
-      "summary": "Hands-on microservices lab built while mastering Spring Cloud Gateway, Eureka service discovery, and AI-backed activity recommendations with a React + Redux frontend.",
+      "type": "Event-Driven Microservices Lab",
+      "repoUrl": "https://github.com/ankittomar9/FitnessManagementSystemUpdated",
+      "summary": "Hands-on microservices lab built to master Spring Cloud Gateway (reactive WebFlux), Keycloak 26 OAuth2/OIDC security, RabbitMQ async pipelines, and Gemini AI recommendations.",
       "highlights": [
-        "3 domain services: UserService, ActivityService, and AIService",
-        "Spring Cloud API Gateway + Eureka server integration",
-        "React, Redux Toolkit, and Material-UI dashboard client"
+        "Spring Cloud Gateway + Eureka service discovery across User, Activity & AI services",
+        "Keycloak 26 identity provider with OAuth2/OIDC, PKCE, and user sync",
+        "RabbitMQ decoupled telemetry -> async Gemini AI recommendations in MongoDB"
       ],
-      "stack": [
-        "Java",
-        "Spring Boot",
-        "Spring Cloud",
-        "Eureka",
-        "React",
-        "Redux"
-      ]
+      "stack": ["Java", "Spring Boot", "WebFlux", "Keycloak", "RabbitMQ", "MongoDB", "React"]
     },
     {
       "id": "patient-ms",
       "code": "LAB-02",
       "title": "Patient Management System",
       "badge": "LEARNING QUEST",
-      "type": "Polyglot Messaging Practice",
+      "type": "Polyglot Messaging Lab",
+      "repoUrl": "",
       "summary": "Practice project exploring polyglot inter-service communication (REST, gRPC, Kafka), centralized JWT authentication, and containerized integration testing.",
       "highlights": [
         "REST, gRPC, and Kafka event-driven communication",
         "Centralized Auth Service with Spring Security & JWT",
         "JUnit 5 + REST Assured integration test suite in Docker"
       ],
-      "stack": [
-        "Java",
-        "Spring Boot",
-        "gRPC",
-        "Kafka",
-        "JWT",
-        "Docker"
-      ]
+      "stack": ["Java", "Spring Boot", "gRPC", "Kafka", "JWT", "Docker"]
     },
     {
       "id": "ecommerce-ms",
       "code": "LAB-03",
       "title": "Microservices E-Commerce Platform",
       "badge": "LEARNING QUEST",
-      "type": "Resilience & Auth Practice",
-      "summary": "Guided architecture lab implementing API gateway routing, Resilience4j circuit breakers, Keycloak OAuth2/JWT security, and Spring Cloud Actuator health checks. (A flagship rebuild is on the roadmap.)",
+      "type": "Resilience & Auth Lab",
+      "repoUrl": "",
+      "summary": "Guided architecture lab implementing API gateway routing, Resilience4j circuit breakers, Keycloak OAuth2/JWT security, and Actuator health checks. (Flagship rebuild planned.)",
       "highlights": [
         "Resilience4j Circuit Breaker fault-tolerance patterns",
         "OAuth 2.0 & JWT secured via Keycloak",
         "Docker Compose orchestration + Actuator monitoring"
       ],
-      "stack": [
-        "Java",
-        "Spring Boot",
-        "Resilience4j",
-        "Keycloak",
-        "Docker"
-      ]
+      "stack": ["Java", "Spring Boot", "Resilience4j", "Keycloak", "Docker"]
+    }
+  ],
+  "howIWork": [
+    {
+      "id": "honest-judge",
+      "code": "RULE-01",
+      "title": "Zero Fake Greens (Honest-Judge)",
+      "detail": "Every critical validator, scorer, and sandbox includes known-good PASS and deliberate-fail FAIL checks. When an engine is unavailable, systems report it honestly — never silent success."
+    },
+    {
+      "id": "prod-reliability",
+      "code": "RULE-02",
+      "title": "Production-First Reliability",
+      "detail": "Shaped by 2M–4M daily retail financial transactions: strict P1 SLA ownership, zero-downtime SQL fixes, proactive alerting (Splunk -> Teams), thorough RCAs, and clear shift handovers."
+    },
+    {
+      "id": "multi-agent",
+      "code": "RULE-03",
+      "title": "Structured Multi-Agent Delivery",
+      "detail": "G1–G10 repo governance: isolated feature branches (never code on master), collab/ review lanes, secret hygiene scans, and automated CI/CD gates on every push."
     }
   ],
   "experience": [
     {
       "id": "cognizant",
       "company": "Cognizant Technology Solutions",
-      "role": "Software Engineer",
+      "role": "Application Support & Production Systems Engineer (Software Engineer)",
       "period": "Oct 2021 – Jul 2024",
-      "client": "Macy's Financial Services · Data Collect Repository",
-      "xpGain": "+4,200 XP",
+      "client": "Macy's Financial Services · Data Collect Repository (DCR)",
+      "xpGain": "+5,400 XP · 5/5 (2022 & 2023)",
       "highlights": [
-        "Optimized critical Java / Spring Boot backend API endpoints, reducing average latency by 20% for high-volume POS data ingestion.",
-        "Led legacy financial application migration to Oracle Cloud Infrastructure (OCI).",
-        "Maintained predictable release cycles, resolved production bugs proactively, and collaborated with clients and OEMs on POCs.",
-        "Coordinated sprint execution and technical documentation across Jira, Confluence, and GitLab."
+        "Owned 24/7 L2/L3 production monitoring & incident response for DCR handling 2M+ daily financial transactions (3M–4M peak days); kept strict P1 SLAs (5–10 min ack, <100 min resolution) with only 1–2 escalations over tenure.",
+        "Built a Spring Boot payment-card tokenization service and tuned Java/Spring Boot APIs, cutting average latency by 20% for high-volume POS ingestion.",
+        "Executed surgical zero-downtime Oracle 11g SQL remediation on 5,000–10,000 post-migration duplicate records (composite keys) across a 3-hour peak window.",
+        "Monitored BMC Control-M reconciliation jobs comparing POS, DCR, and mainframe records; queried Oracle & GCP BigQuery to detect stalled transactions and trigger approved replay workflows.",
+        "Maintained a 16-server HA cluster (8 Active / 8 Failover) and migrated legacy apps to OCI & AWS (ECS, EBS) with Docker, Kubernetes, IAM/RBAC, and JFrog Artifactory release verification.",
+        "Built IBM MQ queue-depth monitoring in Splunk with automated Microsoft Power Automate alerts to Teams/email; maintained TIBCO EMS/GEMS and JAX-WS XML/XSD pipelines routing to 10+ downstreams.",
+        "Authored 15+ Confluence RCA post-mortems & SOPs, tracked P1–P4 SLAs in ServiceNow, handled SSL/TLS renewals, and managed bi-annual Daylight Saving Time job adjustments."
+      ]
+    },
+    {
+      "id": "independent",
+      "company": "Independent Engineering & Technical Upskilling",
+      "role": "Independent Systems Builder & Freelance Technical Contributor",
+      "period": "Aug 2024 – Present",
+      "client": "Open-Source AI Systems · Scaler Academy · Taggr Tool Labs",
+      "xpGain": "+3,750 XP · AVAILABLE NOW",
+      "highlights": [
+        "Architected AI Interview OS (open-source distributed evaluation harness with Judge0 CE sandboxes, Prometheus/Grafana/Loki telemetry, and 2,605 verified assertions) and GateLMS.",
+        "Freelance technical contributor on Scaler's Taggr platform (tool-based tasks, not an employer): produced 4 approved technical video walkthroughs & labs covering Docker, Spring Data JPA, and security configs.",
+        "Built automated data-processing workflows and technical POCs for AI tooling; completed Scaler Academy Java Backend & Distributed Systems Certification (Oct 2024)."
       ]
     }
   ],
@@ -261,171 +220,138 @@
   "skills": [
     {
       "category": "backend",
-      "label": "Backend & Architecture",
+      "label": "Backend & APIs",
       "items": [
-        {
-          "name": "Java 21",
-          "level": 92
-        },
-        {
-          "name": "Spring Boot 3.4",
-          "level": 92
-        },
-        {
-          "name": "Spring Cloud / Microservices",
-          "level": 88
-        },
-        {
-          "name": "Kotlin",
-          "level": 80
-        },
-        {
-          "name": "Python / FastAPI",
-          "level": 78
-        },
-        {
-          "name": "gRPC / REST / OpenAPI",
-          "level": 86
-        }
+        { "name": "Java (8 / 17 / 21)", "level": 92 },
+        { "name": "Spring Boot 3.4", "level": 92 },
+        { "name": "Spring Cloud / WebFlux", "level": 88 },
+        { "name": "Kotlin 2.0", "level": 80 },
+        { "name": "Python / FastAPI", "level": 78 },
+        { "name": "REST / gRPC / JAX-WS XML", "level": 86 }
+      ]
+    },
+    {
+      "category": "observability",
+      "label": "Observability & Incident Ops",
+      "items": [
+        { "name": "Splunk & Power Automate Alerts", "level": 92 },
+        { "name": "ELK Stack (Kibana)", "level": 88 },
+        { "name": "Prometheus / Grafana / Loki", "level": 84 },
+        { "name": "ServiceNow (P1–P4 SLAs / RCA)", "level": 92 },
+        { "name": "BareTail Pro & TIBCO GEMS", "level": 86 },
+        { "name": "SOPs / DST / SSL-TLS Renewals", "level": 88 }
+      ]
+    },
+    {
+      "category": "data",
+      "label": "Databases & Middleware",
+      "items": [
+        { "name": "Oracle (11g/19c) & SQL", "level": 90 },
+        { "name": "PostgreSQL / Flyway", "level": 86 },
+        { "name": "GCP BigQuery Reconciliation", "level": 84 },
+        { "name": "TIBCO EMS / IBM MQ", "level": 88 },
+        { "name": "Kafka / RabbitMQ", "level": 80 },
+        { "name": "MongoDB / MySQL", "level": 80 }
+      ]
+    },
+    {
+      "category": "devops",
+      "label": "Cloud, Infra & CI/CD",
+      "items": [
+        { "name": "Linux (RHEL/Bash/SSH/PuTTY)", "level": 88 },
+        { "name": "Docker / Compose", "level": 88 },
+        { "name": "OCI & AWS (ECS/EBS/IAM)", "level": 82 },
+        { "name": "Kubernetes & JFrog Artifactory", "level": 76 },
+        { "name": "Jenkins / GitHub Actions", "level": 82 },
+        { "name": "Terraform / BMC Control-M", "level": 80 }
       ]
     },
     {
       "category": "frontend",
       "label": "Frontend & UI Systems",
       "items": [
-        {
-          "name": "React 19",
-          "level": 84
-        },
-        {
-          "name": "TypeScript",
-          "level": 82
-        },
-        {
-          "name": "Vite / Tailwind CSS v4",
-          "level": 85
-        },
-        {
-          "name": "Redux Toolkit",
-          "level": 78
-        },
-        {
-          "name": "Vitest / Jest / RTL",
-          "level": 80
-        }
-      ]
-    },
-    {
-      "category": "data",
-      "label": "Databases & Messaging",
-      "items": [
-        {
-          "name": "PostgreSQL / Flyway",
-          "level": 86
-        },
-        {
-          "name": "OracleDB / MySQL",
-          "level": 84
-        },
-        {
-          "name": "MongoDB / GridFS",
-          "level": 80
-        },
-        {
-          "name": "Kafka / RabbitMQ",
-          "level": 78
-        }
-      ]
-    },
-    {
-      "category": "devops",
-      "label": "Cloud, DevOps & Testing",
-      "items": [
-        {
-          "name": "Docker / Compose",
-          "level": 88
-        },
-        {
-          "name": "OCI / AWS / GCP",
-          "level": 78
-        },
-        {
-          "name": "Kubernetes / Jenkins",
-          "level": 72
-        },
-        {
-          "name": "Keycloak / OAuth2 / JWT",
-          "level": 82
-        },
-        {
-          "name": "JUnit 5 / TDD / REST Assured",
-          "level": 86
-        }
+        { "name": "React 19", "level": 84 },
+        { "name": "TypeScript", "level": 82 },
+        { "name": "Vite / Tailwind CSS v4", "level": 85 },
+        { "name": "Redux Toolkit / MUI", "level": 78 },
+        { "name": "Vitest / Jest / RTL", "level": 80 }
       ]
     },
     {
       "category": "ai",
       "label": "AI & Agentic Tooling",
       "items": [
-        {
-          "name": "LLM Orchestration & Failover",
-          "level": 88
-        },
-        {
-          "name": "MCP & Tool Guardrails",
-          "level": 84
-        },
-        {
-          "name": "Ollama / Whisper.cpp",
-          "level": 80
-        },
-        {
-          "name": "Multi-Agent Collab (G1–G10)",
-          "level": 90
-        }
+        { "name": "LLM Orchestration & Failover", "level": 88 },
+        { "name": "MCP & Tool Guardrails", "level": 84 },
+        { "name": "Ollama / Whisper.cpp", "level": 80 },
+        { "name": "Multi-Agent Collab (G1–G10)", "level": 90 }
       ]
     }
   ],
   "achievements": [
     {
-      "id": "top-performer",
-      "title": "Top Performer Associate",
+      "id": "consecutive-5-5",
+      "title": "Consecutive 5/5 Performance Ratings",
       "issuer": "Cognizant Technology Solutions",
-      "date": "Feb 2024",
+      "date": "2022 & 2023",
       "tier": "LEGENDARY",
-      "detail": "Awarded 5/5 annual performance rating for engineering delivery on Macy's Financial Services."
+      "detail": "Earned top 5/5 annual appraisal ratings two consecutive years + Top Performer Associate recognition (Feb 2024) on Macy's DCR."
+    },
+    {
+      "id": "p1-sla-defender",
+      "title": "P1 SLA Defender (1–2 Escalations)",
+      "issuer": "Macy's Financial Platform (DCR)",
+      "date": "2021–2024",
+      "tier": "LEGENDARY",
+      "detail": "Protected 2M–4M daily financial transactions with 5–10 min P1 acknowledgment, <100 min resolution, and minimal escalations over ~3 years."
+    },
+    {
+      "id": "sql-surgeon",
+      "title": "Zero-Downtime SQL Remediation",
+      "issuer": "Oracle 11g Production Incident",
+      "date": "2023",
+      "tier": "EPIC",
+      "detail": "Resolved 5,000–10,000 post-migration duplicate records under composite keys during a 3-hour peak window with zero DB downtime."
     },
     {
       "id": "latency-slayer",
       "title": "Latency Slayer (-20%)",
-      "issuer": "Production Engineering",
+      "issuer": "Java & Spring Boot Tuning",
       "date": "2023",
       "tier": "EPIC",
-      "detail": "Cut average latency by 20% on high-volume POS ingestion APIs using Java & Spring Boot tuning."
+      "detail": "Reduced average API latency by 20% on high-volume POS ingestion endpoints through profiling and connection/thread optimization."
     },
     {
       "id": "harness-architect",
-      "title": "Honest-Judge Harness",
+      "title": "Honest-Judge Harness (2,605 Assertions)",
       "issuer": "AI Interview OS",
       "date": "2026",
       "tier": "LEGENDARY",
-      "detail": "Shipped 116 test files / 681 test cases / 2,605 assertions with zero fake-green sandbox passes."
+      "detail": "116 test files / 681 test cases / 2,605 assertions across 7 tracks with Prometheus/Grafana/Loki telemetry and zero fake-green passes."
     },
     {
       "id": "multi-agent-gov",
-      "title": "Multi-Agent Governance",
+      "title": "Multi-Agent Governance (G1–G10)",
       "issuer": "GateLMS & AI Interview OS",
       "date": "2026",
       "tier": "EPIC",
-      "detail": "Designed the G1–G10 collab/ protocol coordinating Gemini, Z.ai, Qwen, and human Operator via git."
+      "detail": "Authored the git-transported collab/ protocol coordinating Gemini, Z.ai, Qwen, and human Operator with strict branch & secret hygiene."
     },
     {
       "id": "scaler-java",
-      "title": "Java Certification",
+      "title": "Java Backend & Distributed Systems",
       "issuer": "Scaler Academy",
       "date": "Oct 2024",
       "tier": "RARE",
-      "detail": "Completed intensive backend & core Java engineering certification."
+      "detail": "Completed intensive backend, concurrency, and distributed systems certification."
+    },
+    {
+      "id": "taggr-contributor",
+      "title": "Technical Lab Contributor (4 Approved Tasks)",
+      "issuer": "Scaler Taggr Platform (Freelance)",
+      "date": "2024–2025",
+      "tier": "RARE",
+      "detail": "Produced approved video walkthroughs and validation labs on Docker, Spring Data JPA, and security configurations."
     },
     {
       "id": "udemy-stack",
@@ -437,15 +363,8 @@
     }
   ],
   "changelog": [
-    {
-      "version": "v1.0.0",
-      "date": "2026-12-31",
-      "note": "Launched Retro Gaming Portfolio with 3 switchable themes (CRT Arcade, 16-Bit Midnight, Retro Handheld), live CLI command engine, and zero-cost FastAPI backend."
-    },
-    {
-      "version": "v0.9.0",
-      "date": "2026-12-31",
-      "note": "Adopted G1–G10 multi-agent governance and collab/ lanes from GateLMS & AI Interview OS."
-    }
+    { "version": "v1.2.0", "date": "2026-12-31", "note": "Synced verified metrics from both resumes & Antigravity career blueprint: real LinkedIn link, 2M–4M TPS DCR impact, Observability skill tree, How I Work principles, and BGV-safe career timeline." },
+    { "version": "v1.1.0", "date": "2026-12-31", "note": "Added GitHub Actions CI/CD, zero-cost Terraform IaC, Jenkinsfile enterprise mirror, private owner-only analytics, and #devops showcase section." },
+    { "version": "v1.0.0", "date": "2026-12-31", "note": "Launched Retro Gaming Portfolio with 3 switchable themes (CRT Arcade, 16-Bit Midnight, Retro Handheld) and live CLI command engine." }
   ]
 }
