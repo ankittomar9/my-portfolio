@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "playerName": "Ankit Singh Tomar",
+    "handle": "ANKIT.DEV",
+    "title": "Backend & AI Systems Engineer",
+    "class": "Distributed Systems Architect",
+    "location": "Pune, Maharashtra, India",
+    "email": "tomarankit78@gmail.com",
+    "availability": "OPEN FOR QUESTS · BACKEND / FULL-STACK / AI SYSTEMS",
+    "tagline": "Engineering deterministic AI harnesses, resilient microservices, and multi-agent developer workflows.",
+    "summary": "Software Engineer with ~3 years of production experience in Java, Spring Boot, cloud migrations, and high-volume financial platforms at Cognizant (Macy's Financial Services). Focused on building rigorous systems end-to-end — from isolated Docker execution sandboxes and multi-agent governance protocols to fast, multi-theme React interfaces.",
+    "level": 3,
+    "xp": 8650,
+    "xpMax": 10000,
+    "copyright": "© 2026 ANKIT SINGH TOMAR · PRESS [CTRL+K] TO COMMAND"
+  },
+  "social": {
+    "github": "https://github.com/ankittomar9",
+    "linkedin": "https://www.linkedin.com/",
+    "email": "mailto:tomarankit78@gmail.com"
+  },
+  "heroCounters": [
+    {
+      "id": "exp",
+      "label": "YEARS EXP",
+      "value": "3+",
+      "hint": "Cognizant · Financial POS"
+    },
+    {
+      "id": "boss",
+      "label": "BOSS BUILDS",
+      "value": "02",
+      "hint": "AI Interview OS & GateLMS"
+    },
+    {
+      "id": "qbank",
+      "label": "CURRICULUM",
+      "value": "481+",
+      "hint": "Questions across 29 topics"
+    },
+    {
+      "id": "tests",
+      "label": "VERIFIED TESTS",
+      "value": "992+",
+      "hint": "681 Interview OS + 311 GateLMS"
+    }
+  ],
+  "coreStats": [
+    {
+      "id": "backend",
+      "label": "BACKEND / JAVA",
+      "value": 92
+    },
+    {
+      "id": "sysdesign",
+      "label": "SYSTEM DESIGN",
+      "value": 88
+    },
+    {
+      "id": "ai",
+      "label": "AI & AGENTS",
+      "value": 86
+    },
+    {
+      "id": "devops",
+      "label": "CLOUD / DEVOPS",
+      "value": 82
+    }
+  ],
+  "bossProjects": [
+    {
+      "id": "ai-interview-os",
+      "code": "BOSS-01",
+      "title": "AI Interview OS",
+      "subtitle": "Extensible Technical Evaluation Harness & AI Practice Arena",
+      "level": 99,
+      "status": "COMPLETED",
+      "visibility": "OPEN SOURCE",
+      "repoUrl": "https://github.com/ankittomar9/ai-interview-os",
+      "demoUrl": "",
+      "summary": "Turns raw LLMs into deterministic, trustworthy technical interviewers and Socratic coaches — featuring zero-trust code execution sandboxes, 7 evaluation tracks, multi-provider hot-failover, and cryptographic SHA-256 session AutoVault archival.",
+      "pillars": [
+        "7 Evaluation Tracks: DSA (Judge0 CE), LLD (Offline Docker Maven), HLD (React Flow Whiteboard), SQL (Isolated PostgreSQL), Behavioral Voice Duplex, Agentic Engineering & MCP, and System Troubleshooting.",
+        "Zero False-Green Harness: Reports honest ENGINE_UNAVAILABLE or NO_TESTS rather than hallucinated passes; 3-provider LLM failover chain (Gemini -> Groq -> Local Ollama) with 100% offline purity mode.",
+        "Multi-Service Architecture: 6 Spring Boot 3.4 microservices + Whisper.cpp local STT sidecar + React 19 / Vite 8 / Monaco IDE + AutoVault SHA-256 manifest archival.",
+        "G1–G10 Multi-Agent Governance: Strict collab/ lanes (Gemini, Z.ai, Qwen, Operator), 4-number test reporting, and secret hygiene."
+      ],
+      "metrics": [
+        {
+          "label": "TEST FILES",
+          "value": "116"
+        },
+        {
+          "label": "TEST CASES",
+          "value": "681"
+        },
+        {
+          "label": "ASSERTIONS",
+          "value": "2,605"
+        },
+        {
+          "label": "TRACKS",
+          "value": "7"
+        }
+      ],
+      "stack": [
+        "Java 21",
+        "Spring Boot 3.4",
+        "Spring Cloud",
+        "PostgreSQL",
+        "MongoDB",
+        "Docker",
+        "Judge0 CE",
+        "React 19",
+        "Monaco IDE",
+        "React Flow",
+        "Whisper.cpp",
+        "Ollama"
+      ]
+    },
+    {
+      "id": "gatelms",
+      "code": "BOSS-02",
+      "title": "GateLMS",
+      "subtitle": "Personal GATE 2028 CSE Study Engine & AI Studio",
+      "level": 95,
+      "status": "ACTIVE BUILD",
+      "visibility": "FLAGSHIP BUILD",
+      "repoUrl": "",
+      "demoUrl": "",
+      "summary": "A specialized, single-portal Learning Management System engineered for GATE Computer Science preparation — pairing Kotlin + Spring Boot 3.4 + Flyway + PostgreSQL 16 with a React 19 multi-design-system UI, BYOK AI Studio, KaTeX rendering, and server-side OpenPDF workbook compilation.",
+      "pillars": [
+        "Honest-Judge GATE Scoring Engine: Exact MCQ negative marking (-1/3, -2/3), MSQ all-or-nothing, and NAT tolerance verification with dual known-good / deliberate-fail tests.",
+        "4 Live Design Systems: Token-driven instant theme switcher (Classic TUF, Ink, Aurora, Skyline) with paired layouts, FOUC prevention, and zero hardcoded component colors.",
+        "Provider-Agnostic AI Studio: Detachable floating panel (Ctrl+J) supporting Gemini and any OpenAI-compatible BYOK provider with rich Markdown, syntax blocks, and KaTeX formulas.",
+        "Server-Side Reference Workbook: Compiles stitched notes, primers, anatomy dossiers, and solved badges into embedded-TTF PDFs via OpenPDF."
+      ],
+      "metrics": [
+        {
+          "label": "BACKEND UNITS",
+          "value": "181"
+        },
+        {
+          "label": "FE TEST FILES",
+          "value": "56"
+        },
+        {
+          "label": "FE TESTS",
+          "value": "311"
+        },
+        {
+          "label": "DESIGN PRESETS",
+          "value": "4"
+        }
+      ],
+      "stack": [
+        "Kotlin 2.0",
+        "Java 21",
+        "Spring Boot 3.4",
+        "PostgreSQL 16",
+        "Flyway",
+        "OpenPDF",
+        "React 19",
+        "Vite 6",
+        "Tailwind v4",
+        "KaTeX",
+        "Recharts",
+        "Docker"
+      ]
+    }
+  ],
+  "sideQuests": [
+    {
+      "id": "fitness-ms",
+      "code": "LAB-01",
+      "title": "Fitness Management System",
+      "badge": "LEARNING QUEST",
+      "type": "Full-Stack Microservices Practice",
+      "summary": "Hands-on microservices lab built while mastering Spring Cloud Gateway, Eureka service discovery, and AI-backed activity recommendations with a React + Redux frontend.",
+      "highlights": [
+        "3 domain services: UserService, ActivityService, and AIService",
+        "Spring Cloud API Gateway + Eureka server integration",
+        "React, Redux Toolkit, and Material-UI dashboard client"
+      ],
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Spring Cloud",
+        "Eureka",
+        "React",
+        "Redux"
+      ]
+    },
+    {
+      "id": "patient-ms",
+      "code": "LAB-02",
+      "title": "Patient Management System",
+      "badge": "LEARNING QUEST",
+      "type": "Polyglot Messaging Practice",
+      "summary": "Practice project exploring polyglot inter-service communication (REST, gRPC, Kafka), centralized JWT authentication, and containerized integration testing.",
+      "highlights": [
+        "REST, gRPC, and Kafka event-driven communication",
+        "Centralized Auth Service with Spring Security & JWT",
+        "JUnit 5 + REST Assured integration test suite in Docker"
+      ],
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "gRPC",
+        "Kafka",
+        "JWT",
+        "Docker"
+      ]
+    },
+    {
+      "id": "ecommerce-ms",
+      "code": "LAB-03",
+      "title": "Microservices E-Commerce Platform",
+      "badge": "LEARNING QUEST",
+      "type": "Resilience & Auth Practice",
+      "summary": "Guided architecture lab implementing API gateway routing, Resilience4j circuit breakers, Keycloak OAuth2/JWT security, and Spring Cloud Actuator health checks. (A flagship rebuild is on the roadmap.)",
+      "highlights": [
+        "Resilience4j Circuit Breaker fault-tolerance patterns",
+        "OAuth 2.0 & JWT secured via Keycloak",
+        "Docker Compose orchestration + Actuator monitoring"
+      ],
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Resilience4j",
+        "Keycloak",
+        "Docker"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "cognizant",
+      "company": "Cognizant Technology Solutions",
+      "role": "Software Engineer",
+      "period": "Oct 2021 – Jul 2024",
+      "client": "Macy's Financial Services · Data Collect Repository",
+      "xpGain": "+4,200 XP",
+      "highlights": [
+        "Optimized critical Java / Spring Boot backend API endpoints, reducing average latency by 20% for high-volume POS data ingestion.",
+        "Led legacy financial application migration to Oracle Cloud Infrastructure (OCI).",
+        "Maintained predictable release cycles, resolved production bugs proactively, and collaborated with clients and OEMs on POCs.",
+        "Coordinated sprint execution and technical documentation across Jira, Confluence, and GitLab."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech — Computer Science & Engineering",
+      "institution": "Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore",
+      "period": "Jul 2017 – Jul 2021",
+      "score": "CGPA 8.6 / 10"
+    }
+  ],
+  "skills": [
+    {
+      "category": "backend",
+      "label": "Backend & Architecture",
+      "items": [
+        {
+          "name": "Java 21",
+          "level": 92
+        },
+        {
+          "name": "Spring Boot 3.4",
+          "level": 92
+        },
+        {
+          "name": "Spring Cloud / Microservices",
+          "level": 88
+        },
+        {
+          "name": "Kotlin",
+          "level": 80
+        },
+        {
+          "name": "Python / FastAPI",
+          "level": 78
+        },
+        {
+          "name": "gRPC / REST / OpenAPI",
+          "level": 86
+        }
+      ]
+    },
+    {
+      "category": "frontend",
+      "label": "Frontend & UI Systems",
+      "items": [
+        {
+          "name": "React 19",
+          "level": 84
+        },
+        {
+          "name": "TypeScript",
+          "level": 82
+        },
+        {
+          "name": "Vite / Tailwind CSS v4",
+          "level": 85
+        },
+        {
+          "name": "Redux Toolkit",
+          "level": 78
+        },
+        {
+          "name": "Vitest / Jest / RTL",
+          "level": 80
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "label": "Databases & Messaging",
+      "items": [
+        {
+          "name": "PostgreSQL / Flyway",
+          "level": 86
+        },
+        {
+          "name": "OracleDB / MySQL",
+          "level": 84
+        },
+        {
+          "name": "MongoDB / GridFS",
+          "level": 80
+        },
+        {
+          "name": "Kafka / RabbitMQ",
+          "level": 78
+        }
+      ]
+    },
+    {
+      "category": "devops",
+      "label": "Cloud, DevOps & Testing",
+      "items": [
+        {
+          "name": "Docker / Compose",
+          "level": 88
+        },
+        {
+          "name": "OCI / AWS / GCP",
+          "level": 78
+        },
+        {
+          "name": "Kubernetes / Jenkins",
+          "level": 72
+        },
+        {
+          "name": "Keycloak / OAuth2 / JWT",
+          "level": 82
+        },
+        {
+          "name": "JUnit 5 / TDD / REST Assured",
+          "level": 86
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "label": "AI & Agentic Tooling",
+      "items": [
+        {
+          "name": "LLM Orchestration & Failover",
+          "level": 88
+        },
+        {
+          "name": "MCP & Tool Guardrails",
+          "level": 84
+        },
+        {
+          "name": "Ollama / Whisper.cpp",
+          "level": 80
+        },
+        {
+          "name": "Multi-Agent Collab (G1–G10)",
+          "level": 90
+        }
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "top-performer",
+      "title": "Top Performer Associate",
+      "issuer": "Cognizant Technology Solutions",
+      "date": "Feb 2024",
+      "tier": "LEGENDARY",
+      "detail": "Awarded 5/5 annual performance rating for engineering delivery on Macy's Financial Services."
+    },
+    {
+      "id": "latency-slayer",
+      "title": "Latency Slayer (-20%)",
+      "issuer": "Production Engineering",
+      "date": "2023",
+      "tier": "EPIC",
+      "detail": "Cut average latency by 20% on high-volume POS ingestion APIs using Java & Spring Boot tuning."
+    },
+    {
+      "id": "harness-architect",
+      "title": "Honest-Judge Harness",
+      "issuer": "AI Interview OS",
+      "date": "2026",
+      "tier": "LEGENDARY",
+      "detail": "Shipped 116 test files / 681 test cases / 2,605 assertions with zero fake-green sandbox passes."
+    },
+    {
+      "id": "multi-agent-gov",
+      "title": "Multi-Agent Governance",
+      "issuer": "GateLMS & AI Interview OS",
+      "date": "2026",
+      "tier": "EPIC",
+      "detail": "Designed the G1–G10 collab/ protocol coordinating Gemini, Z.ai, Qwen, and human Operator via git."
+    },
+    {
+      "id": "scaler-java",
+      "title": "Java Certification",
+      "issuer": "Scaler Academy",
+      "date": "Oct 2024",
+      "tier": "RARE",
+      "detail": "Completed intensive backend & core Java engineering certification."
+    },
+    {
+      "id": "udemy-stack",
+      "title": "Full-Stack & TDD Mastery Pack",
+      "issuer": "Udemy (2021–2024)",
+      "date": "2021–2024",
+      "tier": "RARE",
+      "detail": "Spring Boot Microservices, Advanced React, Jest/RTL, Testing Spring Boot, TDD, OpenAPI, SQL, Responsive Web Design & ChatGPT for Work."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-31",
+      "note": "Launched Retro Gaming Portfolio with 3 switchable themes (CRT Arcade, 16-Bit Midnight, Retro Handheld), live CLI command engine, and zero-cost FastAPI backend."
+    },
+    {
+      "version": "v0.9.0",
+      "date": "2026-12-31",
+      "note": "Adopted G1–G10 multi-agent governance and collab/ lanes from GateLMS & AI Interview OS."
+    }
+  ]
+}
