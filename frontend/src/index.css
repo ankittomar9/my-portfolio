@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ds-bg: var(--ds-bg);
+  --color-ds-bg-alt: var(--ds-bg-alt);
+  --color-ds-surface: var(--ds-surface);
+  --color-ds-surface-hover: var(--ds-surface-hover);
+  --color-ds-border: var(--ds-border);
+  --color-ds-border-strong: var(--ds-border-strong);
+  --color-ds-text: var(--ds-text);
+  --color-ds-text-muted: var(--ds-text-muted);
+  --color-ds-accent: var(--ds-accent);
+  --color-ds-accent-ink: var(--ds-accent-ink);
+  --color-ds-accent-2: var(--ds-accent-2);
+  --color-ds-accent-3: var(--ds-accent-3);
+  --color-ds-danger: var(--ds-danger);
+  --color-ds-ok: var(--ds-ok);
+  --color-ds-chip: var(--ds-chip);
+  --font-pixel: var(--ds-font-pixel);
+  --font-mono-ds: var(--ds-font-mono);
+  --font-sans-ds: var(--ds-font-sans);
+  --radius-ds: var(--ds-radius);
+  --shadow-ds-card: var(--ds-shadow-card);
+  --shadow-ds-glow: var(--ds-shadow-glow);
+}
+
+/* =====================================================================
+   THEME 1: CRT ARCADE (Dark Neon — phosphor green, amber, coin magenta)
+   ===================================================================== */
+:root,
+[data-design='arcade'] {
+  --ds-bg: #07080d;
+  --ds-bg-alt: #0c0f18;
+  --ds-surface: #101420;
+  --ds-surface-hover: #171d2e;
+  --ds-border: #25304d;
+  --ds-border-strong: #39ff14;
+  --ds-text: #eef6ed;
+  --ds-text-muted: #93a79c;
+  --ds-accent: #39ff14;
+  --ds-accent-ink: #07080d;
+  --ds-accent-2: #ffb800;
+  --ds-accent-3: #ff2e93;
+  --ds-danger: #ff4d6d;
+  --ds-ok: #39ff14;
+  --ds-chip: #161f2c;
+  --ds-font-pixel: 'Press Start 2P', 'JetBrains Mono', ui-monospace, monospace;
+  --ds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --ds-font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --ds-radius: 0.25rem;
+  --ds-shadow-card: 4px 4px 0px #000000;
+  --ds-shadow-glow: 0 0 18px rgba(57, 255, 20, 0.25);
+  --ds-grid-line: rgba(57, 255, 20, 0.055);
+  --ds-scanline: rgba(0, 0, 0, 0.22);
+  --ds-vignette: rgba(0, 0, 0, 0.48);
+  color-scheme: dark;
+}
+
+/* =====================================================================
+   THEME 2: 16-BIT MIDNIGHT (Cyber Cyan — indigo, cyan, violet, rose)
+   ===================================================================== */
+[data-design='cyber'] {
+  --ds-bg: #090e1f;
+  --ds-bg-alt: #0d142b;
+  --ds-surface: #121b38;
+  --ds-surface-hover: #19254a;
+  --ds-border: #283c73;
+  --ds-border-strong: #00e5ff;
+  --ds-text: #eaf6ff;
+  --ds-text-muted: #93accf;
+  --ds-accent: #00e5ff;
+  --ds-accent-ink: #061224;
+  --ds-accent-2: #a855f7;
+  --ds-accent-3: #ff3b8d;
+  --ds-danger: #ff4d7d;
+  --ds-ok: #22d3ee;
+  --ds-chip: #162447;
+  --ds-font-pixel: 'Press Start 2P', 'JetBrains Mono', ui-monospace, monospace;
+  --ds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --ds-font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --ds-radius: 0.625rem;
+  --ds-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --ds-shadow-glow: 0 0 22px rgba(0, 229, 255, 0.24);
+  --ds-grid-line: rgba(0, 229, 255, 0.06);
+  --ds-scanline: rgba(0, 229, 255, 0.045);
+  --ds-vignette: rgba(4, 7, 18, 0.42);
+  color-scheme: dark;
+}
+
+/* =====================================================================
+   THEME 3: RETRO HANDHELD (Light Olive/Cream — Game Boy dot-matrix)
+   ===================================================================== */
+[data-design='handheld'] {
+  --ds-bg: #e8ebd5;
+  --ds-bg-alt: #dde2c2;
+  --ds-surface: #eef0de;
+  --ds-surface-hover: #d4dcb2;
+  --ds-border: #61744e;
+  --ds-border-strong: #1e2d1a;
+  --ds-text: #1b2a19;
+  --ds-text-muted: #455939;
+  --ds-accent: #314f23;
+  --ds-accent-ink: #f2f4e4;
+  --ds-accent-2: #b9382c;
+  --ds-accent-3: #6c4a82;
+  --ds-danger: #a8241b;
+  --ds-ok: #265928;
+  --ds-chip: #d4dcb2;
+  --ds-font-pixel: 'Press Start 2P', 'JetBrains Mono', ui-monospace, monospace;
+  --ds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --ds-font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --ds-radius: 0.2rem;
+  --ds-shadow-card: 4px 4px 0px #8b9a6f;
+  --ds-shadow-glow: 0 0 0 2px #314f23;
+  --ds-grid-line: rgba(49, 79, 35, 0.075);
+  --ds-scanline: rgba(27, 42, 25, 0.045);
+  --ds-vignette: rgba(49, 79, 35, 0.08);
+  color-scheme: light;
+}
+
+/* Base layer */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ds-bg);
+    color: var(--ds-text);
+    font-family: var(--ds-font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--ds-bg);
+    background-image:
+      linear-gradient(to right, var(--ds-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--ds-grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ds-text);
+    overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: var(--ds-accent);
+    color: var(--ds-accent-ink);
+  }
+}
+
+/* Toggleable CRT Scanlines overlay */
+html[data-scanlines='on'] body::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      var(--ds-scanline) 3px,
+      var(--ds-scanline) 4px
+    ),
+    radial-gradient(ellipse at center, transparent 58%, var(--ds-vignette) 100%);
+  opacity: 0.65;
+}
+
+/* Utility component classes driven solely by tokens */
+.ds-card {
+  background-color: var(--ds-surface);
+  border: 2px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow-card);
+  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+}
+
+.ds-card:hover {
+  border-color: var(--ds-border-strong);
+}
+
+.ds-card-featured {
+  background-color: var(--ds-surface);
+  border: 2px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow-card), var(--ds-shadow-glow);
+}
+
+.ds-btn-primary {
+  background-color: var(--ds-accent);
+  color: var(--ds-accent-ink);
+  border: 2px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius);
+  font-family: var(--ds-font-mono);
+  font-weight: 700;
+  box-shadow: var(--ds-shadow-card);
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.ds-btn-primary:hover {
+  transform: translate(-1px, -1px);
+  opacity: 0.94;
+}
+
+.ds-btn-primary:active {
+  transform: translate(1px, 1px);
+}
+
+.ds-btn-ghost {
+  background-color: var(--ds-bg-alt);
+  color: var(--ds-text);
+  border: 2px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  font-family: var(--ds-font-mono);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.ds-btn-ghost:hover {
+  border-color: var(--ds-accent);
+  background-color: var(--ds-surface-hover);
+}
+
+.ds-pixel-title {
+  font-family: var(--ds-font-pixel);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.ds-blink {
+  animation: ds-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes ds-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ds-marquee {
+  animation: ds-marquee 26s linear infinite;
+}
+
+@keyframes ds-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Paired layout accents */
+[data-layout='editorial'] .ds-card {
+  border-width: 1px;
+  border-left-width: 4px;
+}
+
+[data-layout='bento'] .ds-card {
+  border-width: 1.5px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html[data-scanlines='on'] body::after {
+    opacity: 0.2;
+  }
+  .ds-blink,
+  .ds-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
