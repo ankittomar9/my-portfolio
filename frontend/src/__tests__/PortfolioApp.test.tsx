@@ -20,6 +20,8 @@ describe('PortfolioApp Integration', () => {
     expect(screen.getByText('Microservices E-Commerce Platform')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'HOW THIS SITE DEPLOYS (CI/CD)' })).toBeInTheDocument();
     expect(screen.getByText('$0/MO · NO PUBLIC HIT COUNTER')).toBeInTheDocument();
+    expect(screen.getByText('Zero Fake Greens (Honest-Judge)')).toBeInTheDocument();
+    expect(screen.getByText('2M–4M')).toBeInTheDocument();
   });
 
   test('privacy gate: phone number pattern is NOT rendered anywhere in the UI', () => {
