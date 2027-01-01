@@ -82,7 +82,7 @@ export const DevOpsSection: React.FC = () => {
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] items-start gap-5">
         <div className="ds-card p-5 flex flex-col justify-between gap-4">
           <div className="space-y-2">
             <p className="font-mono-ds text-xs font-bold text-ds-text">

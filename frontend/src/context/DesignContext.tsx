@@ -8,7 +8,7 @@ export const LAYOUT_OVERRIDE_KEY = 'portfolio_layout_override';
 export const SCANLINES_STORAGE_KEY = 'portfolio_scanlines';
 export const SFX_STORAGE_KEY = 'portfolio_sfx';
 
-export const DEFAULT_DESIGN: DesignPreset = 'arcade';
+export const DEFAULT_DESIGN: DesignPreset = 'handheld';
 export const VALID_DESIGNS: DesignPreset[] = ['arcade', 'cyber', 'handheld'];
 export const VALID_LAYOUTS: LayoutVariant[] = ['arcade', 'bento', 'editorial'];
 

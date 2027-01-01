@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowDownRight,
   Copy,
+  Download,
   FileText,
   Github,
   Linkedin,
@@ -47,7 +48,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section id="home" className="mx-auto max-w-7xl px-4 pt-8 pb-8 sm:px-6 sm:pt-12">
       <div
-        className={`grid gap-6 ${
+        className={`grid items-start gap-6 ${
           layout === 'bento'
             ? 'lg:grid-cols-12'
             : layout === 'editorial'
@@ -101,6 +102,14 @@ export const HeroSection: React.FC = () => {
                 <FileText className="h-4 w-4 text-ds-accent-2" />
                 PRINT RÉSUMÉ
               </button>
+              <a
+                href="/Ankit_Singh_Tomar_Resume.pdf"
+                download="Ankit_Singh_Tomar_Resume.pdf"
+                className="ds-btn-ghost inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold min-h-11"
+              >
+                <Download className="h-4 w-4 text-ds-accent" />
+                DOWNLOAD PDF
+              </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}

@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { Printer, X } from 'lucide-react';
+import { Download, Printer, X } from 'lucide-react';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { useDialogFocus } from '@/lib/useDialogFocus';
 
@@ -32,7 +32,15 @@ export const ResumeModal: React.FC = () => {
           <h2 id="resume-modal-title" className="font-mono-ds text-sm font-bold text-ds-accent">
             PRINTABLE RÉSUMÉ (GENERATED FROM PORTFOLIO DATA)
           </h2>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/Ankit_Singh_Tomar_Resume.pdf"
+              download="Ankit_Singh_Tomar_Resume.pdf"
+              className="ds-btn-ghost inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold"
+            >
+              <Download className="h-3.5 w-3.5 text-ds-accent" />
+              DOWNLOAD PDF
+            </a>
             <button
               type="button"
               data-autofocus="true"

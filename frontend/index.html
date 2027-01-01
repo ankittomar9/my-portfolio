@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-design="arcade" data-layout="arcade" data-scanlines="on">
+<html lang="en" data-design="handheld" data-layout="editorial" data-scanlines="off">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07080d" />
+    <meta name="theme-color" content="#e8ebd5" />
     <title>Ankit Singh Tomar — Backend, AI Systems &amp; Production Reliability Engineer</title>
     <meta
       name="description"
@@ -81,7 +81,7 @@
         var metaColors = { arcade: '#07080d', cyber: '#090e1f', handheld: '#e8ebd5' };
         try {
           var d = localStorage.getItem('portfolio_design');
-          var design = validDesigns.indexOf(d) !== -1 ? d : 'arcade';
+          var design = validDesigns.indexOf(d) !== -1 ? d : 'handheld';
           var hasOverride = localStorage.getItem('portfolio_layout_override') === 'true';
           var l = localStorage.getItem('portfolio_layout');
           var layout =
@@ -97,9 +97,9 @@
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', metaColors[design]);
         } catch (e) {
-          document.documentElement.setAttribute('data-design', 'arcade');
-          document.documentElement.setAttribute('data-layout', 'arcade');
-          document.documentElement.setAttribute('data-scanlines', 'on');
+          document.documentElement.setAttribute('data-design', 'handheld');
+          document.documentElement.setAttribute('data-layout', 'editorial');
+          document.documentElement.setAttribute('data-scanlines', 'off');
         }
       })();
     </script>

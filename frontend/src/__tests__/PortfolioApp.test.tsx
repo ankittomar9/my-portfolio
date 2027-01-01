@@ -22,6 +22,10 @@ describe('PortfolioApp V1.4 Integration & Honest-Judge Gates', () => {
     expect(screen.getByText('Honest Test Results')).toBeInTheDocument();
     expect(screen.getByText('AUTOMATED CI/CD · PRIVATE ANALYTICS')).toBeInTheDocument();
     expect(screen.getByText('2M–4M')).toBeInTheDocument();
+    // Static sanitized PDF download link present and single CMD trigger (header only)
+    const pdfLink = screen.getByRole('link', { name: /download pdf/i });
+    expect(pdfLink).toHaveAttribute('href', '/Ankit_Singh_Tomar_Resume.pdf');
+    expect(screen.getAllByRole('button', { name: /command shell/i })).toHaveLength(1);
     // Privacy gate: no phone number
     expect(document.body.textContent).not.toMatch(/\+91[\s-]?\d{10}/);
     expect(document.body.textContent).not.toMatch(/\b\d{10}\b/);
@@ -98,9 +102,9 @@ describe('PortfolioApp V1.4 Integration & Honest-Judge Gates', () => {
     fireEvent.click(screen.getByRole('button', { name: 'RUN' }));
     expect(screen.getByText('Live edited headline!')).toBeInTheDocument();
 
-    fireEvent.change(input, { target: { value: 'theme handheld' } });
+    fireEvent.change(input, { target: { value: 'theme arcade' } });
     fireEvent.click(screen.getByRole('button', { name: 'RUN' }));
-    expect(document.documentElement.getAttribute('data-design')).toBe('handheld');
+    expect(document.documentElement.getAttribute('data-design')).toBe('arcade');
     fireEvent.click(screen.getByRole('button', { name: 'Close command shell' }));
 
     // Case-study drawer opens with inline SVG architecture diagram

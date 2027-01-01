@@ -41,6 +41,7 @@ test_output.txt
 CPJavaLearning/
 *.docx
 *.pdf
+!frontend/public/Ankit_Singh_Tomar_Resume.pdf
 src/Components/
 src/data/
 
