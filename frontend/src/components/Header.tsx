@@ -100,7 +100,7 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-ds-border bg-ds-bg/95 backdrop-blur">
+    <header className="sticky top-0 z-[45] border-b-2 border-ds-border bg-ds-bg/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
         <a
           href="#home"
@@ -134,11 +134,12 @@ export const Header: React.FC = () => {
               aria-expanded={designOpen}
               aria-controls="theme-popover"
               aria-label="Switch retro theme"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 setDesignOpen((v) => !v);
                 setLayoutOpen(false);
               }}
-              className="ds-btn-ghost flex items-center gap-2 px-2.5 py-2 text-xs min-h-10"
+              className="ds-btn-ghost flex items-center gap-2 px-2.5 py-2 text-xs min-h-10 cursor-pointer"
             >
               <Palette className="h-3.5 w-3.5 text-ds-accent" />
               <span className="hidden md:inline font-semibold">
@@ -219,11 +220,12 @@ export const Header: React.FC = () => {
               aria-expanded={layoutOpen}
               aria-controls="layout-popover"
               aria-label="Switch layout variant"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 setLayoutOpen((v) => !v);
                 setDesignOpen(false);
               }}
-              className="ds-btn-ghost flex items-center gap-1.5 px-2.5 py-2 text-xs min-h-10"
+              className="ds-btn-ghost flex items-center gap-1.5 px-2.5 py-2 text-xs min-h-10 cursor-pointer"
             >
               {LAYOUT_ICONS[layout]}
               <span className="hidden md:inline uppercase font-semibold">{layout}</span>

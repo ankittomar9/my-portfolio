@@ -404,7 +404,8 @@
     }
   ],
   "changelog": [
-    { "version": "v1.4.0", "date": "2026-12-31", "note": "Completed audit remediation: strict schema/range validation, ErrorBoundary, mobile navigation sheet, WCAG AA contrast & 12px+ typography, SEO/OG cards, Case-Study architecture drawer, printable resume view, and honest contact/analytics hardening." },
+    { "version": "v1.4.1", "date": "2027-01-01", "note": "Set Retro Handheld (light dot-matrix) as the default theme, refined card spacing, removed duplicate terminal button, and added direct sanitized PDF résumé download." },
+    { "version": "v1.4.0", "date": "2026-12-31", "note": "Major release: interactive architecture dossiers, printable résumé view, mobile navigation, improved accessibility & WCAG AA contrast, and hardened API security." },
     { "version": "v1.2.0", "date": "2026-12-31", "note": "Synced verified experience metrics: real LinkedIn link, 2M–4M daily transaction impact, observability skill tree, working principles, and a verified career timeline." },
     { "version": "v1.1.0", "date": "2026-12-31", "note": "Added automated CI/CD pipeline, Terraform infrastructure config, Jenkinsfile mirror, private analytics, and deployment documentation." },
     { "version": "v1.0.0", "date": "2026-12-31", "note": "Initial portfolio release with 3 switchable themes (CRT Arcade, 16-Bit Midnight, Retro Handheld) and interactive command shell." }

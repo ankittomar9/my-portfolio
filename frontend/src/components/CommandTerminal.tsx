@@ -154,18 +154,8 @@ export const CommandTerminal: React.FC = () => {
   };
 
   if (!terminalOpen) {
-    // A4: Hidden below sm (keep header button on mobile); >= 44px touch target where visible.
-    return (
-      <button
-        type="button"
-        onClick={() => setTerminalOpen(true)}
-        aria-label="Open floating command shell"
-        className="ds-btn-primary fixed bottom-5 right-5 z-30 hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-xs min-h-11 min-w-11"
-      >
-        <Terminal className="h-4 w-4" />
-        <span>CMD</span>
-      </button>
-    );
+    // Sticky header already provides a persistent CMD button on every screen size (no duplicate chrome).
+    return null;
   }
 
   return (

@@ -3,8 +3,8 @@
   "short_name": "ANKITTOMAR9",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#07080d",
-  "background_color": "#07080d",
+  "theme_color": "#e8ebd5",
+  "background_color": "#e8ebd5",
   "icons": [
     {
       "src": "/icon-192.png",
